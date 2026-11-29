@@ -118,7 +118,7 @@
   &lt;/noscript&gt;
 &lt;/div&gt;
 &lt;h2 id=&quot;why-it-pairs-so-well-with-agents&quot;&gt;Why it pairs so well with agents&lt;/h2&gt;
-&lt;p&gt;Agents often widen this gap, and mutation testing turns closing it into a task they excel at.&lt;/p&gt;
+&lt;p&gt;Ironically, agents often cause the widening gap between test coverage and real test quality, yet mutation testing turns closing it into a task they excel at.&lt;/p&gt;
 &lt;p&gt;A surviving mutant report is not a vague prompt to &amp;quot;write better tests&amp;quot;. It hands an agent:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;An exact target:&lt;/strong&gt; the file, the line, and the specific mutation that went unnoticed.&lt;/li&gt;
