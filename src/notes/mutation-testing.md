@@ -33,7 +33,7 @@ Take a simple function that checks whether someone is 18 or older to vote. We al
 
 ## Why it pairs so well with agents
 
-Agents often widen this gap, and mutation testing turns closing it into a task they excel at.
+Ironically, agents often cause the widening gap between test coverage and real test quality, yet mutation testing turns closing it into a task they excel at.
 
 A surviving mutant report is not a vague prompt to "write better tests". It hands an agent:
 
