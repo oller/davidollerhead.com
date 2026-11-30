@@ -2,12 +2,26 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
+  {% set docTitle = (title + " - " + site.title) if (title and not isHome) else site.title -%}
+  {% set socialTitle = title if (title and not isHome) else site.title -%}
+  {% set canonicalUrl = (site.url + page.url) if (page.url and page.url != "/404.html") else "" -%}
+  {% metagen
+    title=docTitle,
+    desc=description or site.description,
+    url=canonicalUrl,
+    name=site.author,
+    site_name=site.title,
+    type=ogType or "website",
+    locale="en_GB",
+    og_title=socialTitle,
+    twitter_title=socialTitle,
+    viewport="width=device-width, initial-scale=1.0"
+  %}
+  {% if ogType == "article" and canonicalUrl -%}
+  <meta property="article:published_time" content="{{ page.date | isoDate }}" />
+  <meta property="article:author" content="{{ site.author }}" />
+  {% endif -%}
   <link rel="icon" href="data:,">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if title and not isHome %}{{ title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ description or site.description }}" />
-  <meta name="author" content="{{ site.author }}" />
   <meta name="color-scheme" content="light dark" />
   <script>
     // Apply saved theme override before first paint to avoid a flash
@@ -18,22 +32,6 @@
       }
     } catch {}
   </script>
-  {% if page.url and page.url != "/404.html" -%}
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-  <meta property="og:site_name" content="{{ site.title }}" />
-  <meta property="og:title" content="{% if title and not isHome %}{{ title }}{% else %}{{ site.title }}{% endif %}" />
-  <meta property="og:description" content="{{ description or site.description }}" />
-  <meta property="og:type" content="{{ ogType or 'website' }}" />
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-  <meta property="og:locale" content="en_GB" />
-  {% if ogType == "article" -%}
-  <meta property="article:published_time" content="{{ page.date | isoDate }}" />
-  <meta property="article:author" content="{{ site.author }}" />
-  {% endif -%}
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="{% if title and not isHome %}{{ title }}{% else %}{{ site.title }}{% endif %}" />
-  <meta name="twitter:description" content="{{ description or site.description }}" />
-  {% endif -%}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.xml" />
   <script src="https://www.vexo.co/analytics.js" defer></script>
   <link rel="stylesheet" href="/css/site.css" />

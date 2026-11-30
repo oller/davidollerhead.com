@@ -4,6 +4,7 @@ import {
   InputPathToUrlTransformPlugin,
 } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import metagen from "eleventy-plugin-metagen";
 import Shiki from "@shikijs/markdown-it";
 import site from "./src/_data/site.json" with { type: "json" };
 
@@ -11,6 +12,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
+  eleventyConfig.addPlugin(metagen);
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
     outputPath: "/feed.xml",
