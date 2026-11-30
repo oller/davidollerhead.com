@@ -1,0 +1,32 @@
+# Now
+
+> What David Ollerhead is focused on right now.
+
+Last updated: 2026-11-23
+Canonical: https://davidollerhead.com/now/
+
+## Work
+
+- **Server-driven UI:** Multi-platform, design-agnostic architecture supporting full user flows, including data collection, validation, and resilient networking.
+- **Cross-platform component libraries:** Spanning Web, React Native, and native, with accessibility, performance, and agentic generation treated as first-class citizens.
+- **Vulnerability management:** Deterministic workflows to speed up dependency updates across large organisations.
+
+## Exploring
+
+I'm particularly interested in the cost-efficiency of AI usage. Too many engineers still default to Opus at max reasoning for everything, overlooking the efficiencies of good orchestration. Right now, I'm exploring ways to dynamically route and delegate tasks to the most cost-effective model using live benchmarks and real-time token pricing.
+
+Alongside that, I'm encouraging teams to bake [mutation testing](https://davidollerhead.com/notes/mutation-testing/) into the SDLC as a deterministic way to ensure AI-generated tests actually catch bugs, rather than agents baking in blind spots and inflating coverage.
+
+## Reading
+
+On a colleague's recommendation, I'm currently reading *[The Peregrine](https://www.goodreads.com/en/book/show/1071726.The_Peregrine)* by J.A. Baker.
+
+With twin toddlers and a cycle commute, convenience has pushed me down the audiobook route. Having David Attenborough narrate makes that an easy compromise.
+
+## Tinkering
+
+I'm still experimenting with [VimGym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
+
+I've been using Grokbot to offload mundane tasks (home insurance quotes, energy renewals) and claw some time back. Having an always-on Grok virtual machine opens up some interesting automation opportunities.
+
+Finally, building out this site with [Eleventy](https://www.11ty.dev/), working to ensure a perfect Lighthouse score 💯. Keeping AI usage minimal along the way has been a welcome chance to hone my Vim motions.
