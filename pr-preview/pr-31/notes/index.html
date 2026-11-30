@@ -20,9 +20,38 @@
   </script>
   <link rel="canonical" href="https://davidollerhead.com/notes/">
   <link rel="alternate" type="application/atom+xml" title="David Ollerhead - Notes" href="https://davidollerhead.com/feed.xml">
-  <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"Notes","description":"Notes and essays by David Ollerhead.","url":"https://davidollerhead.com/notes/","isPartOf":{"@id":"https://davidollerhead.com/#website"},"author":{"@id":"https://davidollerhead.com/#person"}}
-  </script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://davidollerhead.com#website",
+      "url": "https://davidollerhead.com",
+      "name": "David Ollerhead",
+      "description": "David Ollerhead - Front End focused Engineering Manager",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://davidollerhead.com/notes/"
+      },
+      "url": "https://davidollerhead.com/notes/",
+      "isPartOf": {
+        "@id": "https://davidollerhead.com#website"
+      },
+      "headline": "Notes",
+      "description": "Notes and essays by David Ollerhead.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "name": "David Ollerhead",
+        "url": "https://davidollerhead.com#organization"
+      }
+    }
+  ]
+}</script>
   <script src="https://www.vexo.co/analytics.js" defer=""></script>
   <link rel="stylesheet" href="/pr-preview/pr-31/css/site.css">
   <script src="/pr-preview/pr-31/js/theme.js" defer=""></script>
