@@ -11,9 +11,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "atom",
-    outputPath: "/feed.xml",
+  const feedOptions = {
     collection: {
       name: "notes",
       limit: 0,
@@ -28,6 +26,18 @@ export default async function (eleventyConfig) {
         name: site.author,
       },
     },
+  };
+
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "atom",
+    outputPath: "/feed.xml",
+    ...feedOptions,
+  });
+
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "json",
+    outputPath: "/feed.json",
+    ...feedOptions,
   });
 
   // Exclude draft pages from production builds (still visible during dev/serve)
