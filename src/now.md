@@ -3,6 +3,7 @@ layout: layouts/page.njk
 title: Now
 description: What David Ollerhead is focused on right now.
 updated: 2026-11-23
+markdownTwin: true
 ---
 
 ## Work

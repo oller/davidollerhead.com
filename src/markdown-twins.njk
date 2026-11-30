@@ -1,0 +1,21 @@
+---
+pagination:
+  data: collections.markdownTwins
+  size: 1
+  alias: item
+permalink: "{{ item.url | mdTwinUrl }}"
+layout: null
+eleventyExcludeFromCollections: true
+---
+# {{ item.data.title }}
+{% if item.data.description %}
+> {{ item.data.description }}
+{% endif %}
+{% if item.data.updated -%}
+Last updated: {{ item.data.updated | isoDate }}
+{% elif item.date -%}
+Published: {{ item.date | isoDate }}
+{% endif -%}
+Canonical: {{ site.url }}{{ item.url }}
+
+{{ item.inputPath | rawMarkdown | safe }}

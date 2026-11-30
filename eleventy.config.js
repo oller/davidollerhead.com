@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   EleventyHtmlBasePlugin,
   IdAttributePlugin,
@@ -61,6 +63,13 @@ export default async function (eleventyConfig) {
       .sort((a, b) => b.date - a.date);
   });
 
+  // Collection: pages opting into Markdown twin routes (/now.md, /notes/<slug>.md)
+  eleventyConfig.addCollection("markdownTwins", (collectionApi) => {
+    return collectionApi
+      .getAll()
+      .filter((item) => item.data.markdownTwin && item.inputPath.endsWith(".md"));
+  });
+
   // Date formatting filters (UTC so dates don't shift by timezone)
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
@@ -75,6 +84,41 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (dateObj) => {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
     return d.toISOString().slice(0, 10);
+  });
+
+  eleventyConfig.addFilter("mdTwinUrl", (url) => {
+    return `${url.replace(/\/$/, "")}.md`;
+  });
+
+  // Extract clean Markdown from a source file for agent/LLM consumption
+  const htmlEntities = {
+    "&gt;": ">",
+    "&lt;": "<",
+    "&amp;": "&",
+    "&rarr;": "→",
+    "&larr;": "←",
+    "&middot;": "·",
+    "&quot;": '"',
+    "&#39;": "'",
+  };
+  eleventyConfig.addFilter("rawMarkdown", (inputPath) => {
+    let md = fs.readFileSync(inputPath, "utf8");
+    md = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "");
+    md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
+      const incPath = path.join("src/_includes", rel);
+      if (!fs.existsSync(incPath)) return "";
+      const inc = fs.readFileSync(incPath, "utf8");
+      const noscript = inc.match(/<noscript>([\s\S]*?)<\/noscript>/i);
+      if (!noscript) return "";
+      const text = noscript[1]
+        .replace(/<[^>]+>/g, "")
+        .replace(/&(?:gt|lt|amp|rarr|larr|middot|quot|#39);/g, (m) => htmlEntities[m] ?? m)
+        .replace(/\s+/g, " ")
+        .trim();
+      return text ? `> Interactive walkthrough summary: ${text}` : "";
+    });
+    md = md.replace(/\]\((?!https?:\/\/|\/|#)([^)]+?)\.md\)/g, `](${site.url}/$1/)`);
+    return md.replace(/\n{3,}/g, "\n\n").trim();
   });
 
   return {
