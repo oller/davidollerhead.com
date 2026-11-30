@@ -2,5 +2,11 @@
   "title": "David Ollerhead",
   "description": "David Ollerhead - Front End focused Engineering Manager",
   "author": "David Ollerhead",
-  "url": "https://davidollerhead.com"
+  "jobTitle": "Engineering Manager",
+  "employer": "JPMorganChase",
+  "url": "https://davidollerhead.com",
+  "sameAs": [
+    "https://github.com/oller",
+    "https://www.linkedin.com/in/davidollerhead/"
+  ]
 }
