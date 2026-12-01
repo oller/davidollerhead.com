@@ -70,8 +70,8 @@ a {
 
 /* UI/chrome links opt out of inline underline styling at (0,0,1) specificity
    so a:is(:hover, :focus-visible) and active-state rules override cleanly. */
-:where(.site-nav, .notes-list, .social-links) a,
-a:where(.site-brand, .back-link, .rss-link) {
+:where(.site-nav, .notes-list, .social-links, .feed-links) a,
+a:where(.site-brand, .back-link) {
   color: var(--text-muted);
   text-decoration: none;
 }
@@ -466,14 +466,19 @@ main {
   margin-bottom: 2rem;
 }
 
-.rss-link {
+.feed-links {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   font-size: 0.8125rem;
+  color: var(--text-muted);
 }
 
-.rss-link svg {
+.feed-links a {
+  padding-block: 0.25rem;
+}
+
+.feed-links svg {
   width: 0.875rem;
   height: 0.875rem;
 }
