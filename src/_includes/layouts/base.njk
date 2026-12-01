@@ -23,6 +23,7 @@
   <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
   {% endif -%}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.xml" />
+  <link rel="alternate" type="application/feed+json" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.json" />
   {% if markdownTwin and page.url -%}
   <link rel="alternate" type="text/markdown" href="{{ site.url }}{{ page.url | mdTwinUrl }}" />
   {% endif -%}
