@@ -1,0 +1,29 @@
+---
+permalink: /llms.txt
+layout: null
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> Hands-on Front End focused Engineering Manager at JPMorganChase. Personal site with a /now page and technical notes on front-end engineering, architecture, and agentic workflows.
+
+- Website: {{ site.url }}/
+- GitHub: https://github.com/oller
+- LinkedIn: https://www.linkedin.com/in/davidollerhead/
+
+## Pages
+
+- [Home]({{ site.url }}/): Landing page.
+- [Now]({{ site.url }}/now/): What David Ollerhead is focused on right now.
+- [Notes]({{ site.url }}/notes/): Index of notes and essays.
+{% if collections.notes.length %}
+## Notes
+{% for note in collections.notes %}
+- [{{ note.data.title }}]({{ site.url }}{{ note.url }}): {{ note.data.description }}
+{%- endfor %}
+{% endif %}
+## Optional
+
+- [Full site content (llms-full.txt)]({{ site.url }}/llms-full.txt): Complete Markdown text of /now and all published notes in a single file.
+- [Atom feed]({{ site.url }}/feed.xml): Syndication feed of published notes.
+- [JSON feed]({{ site.url }}/feed.json): JSON syndication feed of published notes.
