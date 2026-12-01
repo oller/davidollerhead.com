@@ -20,3 +20,4 @@
 
 - [Full site content (llms-full.txt)](https://davidollerhead.com/llms-full.txt): Complete Markdown text of /now and all published notes in a single file.
 - [Atom feed](https://davidollerhead.com/feed.xml): Syndication feed of published notes.
+- [JSON feed](https://davidollerhead.com/feed.json): JSON syndication feed of published notes.
