@@ -9,6 +9,7 @@ import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import schema from "@quasibit/eleventy-plugin-schema";
 import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
+import { minify as minifyHtml } from "html-minifier-terser";
 import site from "./src/_data/site.json" with { type: "json" };
 
 export default async function (eleventyConfig) {
@@ -57,6 +58,22 @@ export default async function (eleventyConfig) {
       return false;
     }
   });
+
+  // Minify HTML output in production builds
+  if (process.env.ELEVENTY_RUN_MODE === "build") {
+    eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
+      if (outputPath?.endsWith(".html")) {
+        return minifyHtml(content, {
+          useShortDoctype: true,
+          removeComments: true,
+          collapseWhitespace: true,
+          minifyCSS: true,
+          minifyJS: true,
+        });
+      }
+      return content;
+    });
+  }
 
   const shikiPlugin = await Shiki({
     themes: {
