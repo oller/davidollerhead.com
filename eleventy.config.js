@@ -1,19 +1,29 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   EleventyHtmlBasePlugin,
   IdAttributePlugin,
   InputPathToUrlTransformPlugin,
 } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import schema from "@quasibit/eleventy-plugin-schema";
+import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
+import { minify as minifyHtml } from "html-minifier-terser";
 import site from "./src/_data/site.json" with { type: "json" };
 
 export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "atom",
-    outputPath: "/feed.xml",
+  eleventyConfig.addPlugin(schema);
+  eleventyConfig.addPlugin(sitemap, {
+    lastModifiedProperty: "updated",
+    sitemap: {
+      hostname: site.url,
+    },
+  });
+  const feedOptions = {
     collection: {
       name: "notes",
       limit: 0,
@@ -28,6 +38,18 @@ export default async function (eleventyConfig) {
         name: site.author,
       },
     },
+  };
+
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "atom",
+    outputPath: "/feed.xml",
+    ...feedOptions,
+  });
+
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "json",
+    outputPath: "/feed.json",
+    ...feedOptions,
   });
 
   // Exclude draft pages from production builds (still visible during dev/serve)
@@ -36,6 +58,22 @@ export default async function (eleventyConfig) {
       return false;
     }
   });
+
+  // Minify HTML output in production builds
+  if (process.env.ELEVENTY_RUN_MODE === "build") {
+    eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
+      if (outputPath?.endsWith(".html")) {
+        return minifyHtml(content, {
+          useShortDoctype: true,
+          removeComments: true,
+          collapseWhitespace: true,
+          minifyCSS: true,
+          minifyJS: true,
+        });
+      }
+      return content;
+    });
+  }
 
   const shikiPlugin = await Shiki({
     themes: {
@@ -50,7 +88,11 @@ export default async function (eleventyConfig) {
   });
 
   // Passthrough copy root static files and assets
-  eleventyConfig.addPassthroughCopy({ "CNAME": "CNAME", ".nojekyll": ".nojekyll" });
+  eleventyConfig.addPassthroughCopy({
+    "CNAME": "CNAME",
+    ".nojekyll": ".nojekyll",
+    "src/favicon.svg": "favicon.svg",
+  });
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
 
@@ -59,6 +101,13 @@ export default async function (eleventyConfig) {
     return collectionApi
       .getFilteredByGlob("src/notes/*.md")
       .sort((a, b) => b.date - a.date);
+  });
+
+  // Collection: HTML pages eligible for sitemap.xml
+  eleventyConfig.addCollection("sitemap", (collectionApi) => {
+    return collectionApi
+      .getAll()
+      .filter((item) => item.url && !/\.(?:xml|json|txt|md)$/i.test(item.url));
   });
 
   // Date formatting filters (UTC so dates don't shift by timezone)
@@ -75,6 +124,37 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (dateObj) => {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
     return d.toISOString().slice(0, 10);
+  });
+
+  // Extract clean Markdown from a source file for agent/LLM consumption
+  const htmlEntities = {
+    "&gt;": ">",
+    "&lt;": "<",
+    "&amp;": "&",
+    "&rarr;": "→",
+    "&larr;": "←",
+    "&middot;": "·",
+    "&quot;": '"',
+    "&#39;": "'",
+  };
+  eleventyConfig.addFilter("rawMarkdown", (inputPath) => {
+    let md = fs.readFileSync(inputPath, "utf8");
+    md = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "");
+    md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
+      const incPath = path.join("src/_includes", rel);
+      if (!fs.existsSync(incPath)) return "";
+      const inc = fs.readFileSync(incPath, "utf8");
+      const noscript = inc.match(/<noscript>([\s\S]*?)<\/noscript>/i);
+      if (!noscript) return "";
+      const text = noscript[1]
+        .replace(/<[^>]+>/g, "")
+        .replace(/&(?:gt|lt|amp|rarr|larr|middot|quot|#39);/g, (m) => htmlEntities[m] ?? m)
+        .replace(/\s+/g, " ")
+        .trim();
+      return text ? `> Interactive walkthrough summary: ${text}` : "";
+    });
+    md = md.replace(/\]\((?!https?:\/\/|\/|#)([^)]+?)\.md\)/g, `](${site.url}/$1/)`);
+    return md.replace(/\n{3,}/g, "\n\n").trim();
   });
 
   return {

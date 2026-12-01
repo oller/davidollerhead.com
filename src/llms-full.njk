@@ -1,0 +1,39 @@
+---
+permalink: /llms-full.txt
+layout: null
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> Hands-on Front End focused Engineering Manager at JPMorganChase. Personal site with a /now page and technical notes on front-end engineering, architecture, and agentic workflows.
+
+- Website: {{ site.url }}/
+- GitHub: https://github.com/oller
+- LinkedIn: https://www.linkedin.com/in/davidollerhead/
+{%- for item in collections.all %}
+  {%- if item.url == "/now/" %}
+
+---
+
+## {{ item.data.title }}
+
+URL: {{ site.url }}{{ item.url }}
+{% if item.data.updated -%}
+Last updated: {{ item.data.updated | isoDate }}
+{% endif %}
+{{ item.inputPath | rawMarkdown | safe }}
+  {%- endif %}
+{%- endfor %}
+{%- for note in collections.notes %}
+
+---
+
+## {{ note.data.title }}
+
+URL: {{ site.url }}{{ note.url }}
+Published: {{ note.date | isoDate }}
+{% if note.data.description -%}
+Summary: {{ note.data.description }}
+{% endif %}
+{{ note.inputPath | rawMarkdown | safe }}
+{%- endfor %}
