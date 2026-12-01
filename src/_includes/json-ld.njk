@@ -10,6 +10,6 @@
   description: description or site.description,
   image: {},
   author: { name: site.author },
-  published: (page.date | isoDate) if schemaType == "post" else none
+  published: (page.date | isoDate) if isNote else none
 } -%}
-{% jsonLdScript schemaMeta, schemaType or "page" %}
+{% jsonLdScript schemaMeta, ("post" if isNote else "page") %}
