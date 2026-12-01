@@ -4,8 +4,9 @@ import {
   InputPathToUrlTransformPlugin,
 } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
-import metagen from "eleventy-plugin-metagen";
+import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
+import metagen from "eleventy-plugin-metagen";
 import site from "./src/_data/site.json" with { type: "json" };
 
 export default async function (eleventyConfig) {
@@ -13,6 +14,12 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
   eleventyConfig.addPlugin(metagen);
+  eleventyConfig.addPlugin(sitemap, {
+    lastModifiedProperty: "updated",
+    sitemap: {
+      hostname: site.url,
+    },
+  });
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
     outputPath: "/feed.xml",
@@ -52,7 +59,11 @@ export default async function (eleventyConfig) {
   });
 
   // Passthrough copy root static files and assets
-  eleventyConfig.addPassthroughCopy({ "CNAME": "CNAME", ".nojekyll": ".nojekyll" });
+  eleventyConfig.addPassthroughCopy({
+    "CNAME": "CNAME",
+    ".nojekyll": ".nojekyll",
+    "src/favicon.svg": "favicon.svg",
+  });
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
 
@@ -61,6 +72,13 @@ export default async function (eleventyConfig) {
     return collectionApi
       .getFilteredByGlob("src/notes/*.md")
       .sort((a, b) => b.date - a.date);
+  });
+
+  // Collection: HTML pages eligible for sitemap.xml
+  eleventyConfig.addCollection("sitemap", (collectionApi) => {
+    return collectionApi
+      .getAll()
+      .filter((item) => item.url && !/\.(?:xml|json|txt|md)$/i.test(item.url));
   });
 
   // Date formatting filters (UTC so dates don't shift by timezone)
