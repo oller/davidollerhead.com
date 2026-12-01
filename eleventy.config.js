@@ -10,6 +10,7 @@ import schema from "@quasibit/eleventy-plugin-schema";
 import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
 import { minify as minifyHtml } from "html-minifier-terser";
+import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.json" with { type: "json" };
 
 export default async function (eleventyConfig) {
@@ -83,8 +84,23 @@ export default async function (eleventyConfig) {
     defaultColor: "light-dark()",
     colorsRendering: "none",
   });
+  const siteOrigin = new URL(site.url).origin;
   eleventyConfig.amendLibrary("md", (mdLib) => {
     mdLib.use(shikiPlugin);
+    mdLib.use(markdownItLinkAttributes, {
+      matcher(href) {
+        if (!/^https?:\/\//i.test(href)) return false;
+        try {
+          return new URL(href).origin !== siteOrigin;
+        } catch {
+          return false;
+        }
+      },
+      attrs: {
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+    });
   });
 
   // Passthrough copy root static files and assets
