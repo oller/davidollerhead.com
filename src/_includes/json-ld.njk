@@ -1,0 +1,15 @@
+{% set schemaMeta = {
+  site: {
+    name: site.title,
+    description: site.description,
+    url: site.url
+  },
+  language: "en",
+  url: site.url + page.url,
+  title: title if (title and not isHome) else site.title,
+  description: description or site.description,
+  image: {},
+  author: { name: site.author },
+  published: (page.date | isoDate) if schemaType == "post" else none
+} -%}
+{% jsonLdScript schemaMeta, schemaType or "page" %}

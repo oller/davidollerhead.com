@@ -1,4 +1,3 @@
 {
-  "layout": "layouts/note.njk",
-  "schemaType": "post"
+  "layout": "layouts/note.njk"
 }
