@@ -6,6 +6,7 @@ import {
   InputPathToUrlTransformPlugin,
 } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import schema from "@quasibit/eleventy-plugin-schema";
 import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
 import site from "./src/_data/site.json" with { type: "json" };
@@ -14,6 +15,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
+  eleventyConfig.addPlugin(schema);
   eleventyConfig.addPlugin(sitemap, {
     lastModifiedProperty: "updated",
     sitemap: {
