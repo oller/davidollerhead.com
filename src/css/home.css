@@ -1,3 +1,52 @@
+.lost-banner {
+  --banner-bg: light-dark(#f8ecd1, #30291e);
+  --banner-border: light-dark(
+    rgba(146, 102, 18, 0.28),
+    rgba(224, 175, 104, 0.3)
+  );
+  --banner-text: light-dark(#3b2c0a, #f3e0b8);
+  --banner-link-hover: light-dark(#1f1604, #fff2d4);
+  --banner-underline: light-dark(
+    rgba(59, 44, 10, 0.45),
+    rgba(243, 224, 184, 0.55)
+  );
+
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  background: var(--banner-bg);
+  border-bottom: 1px solid var(--banner-border);
+  color: var(--banner-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lost-banner a {
+  color: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration-color: var(--banner-underline);
+  text-decoration-thickness: 1.5px;
+}
+
+.lost-banner a:is(:hover, :focus-visible) {
+  color: var(--banner-link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* Flow the homepage header below the banner so wrapped text never overlaps it */
+.home .site-header {
+  position: relative;
+  inset: auto;
+  padding: 16px 16px 0;
+}
+
+.home main {
+  padding-block-start: 2.5rem;
+}
+
 .initial {
   --btn-bg: #ccd0d4;
   /* Halo behind each button */
