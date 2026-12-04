@@ -6,7 +6,8 @@
   "description": "Personal website of David Ollerhead",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "preview:cf": "eleventy && wrangler dev"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
@@ -15,6 +16,7 @@
     "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
     "@shikijs/markdown-it": "^4.6.0",
     "html-minifier-terser": "^7.2.0",
-    "markdown-it-link-attributes": "^4.0.1"
+    "markdown-it-link-attributes": "^4.0.1",
+    "wrangler": "^4.171.0"
   }
 }
