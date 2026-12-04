@@ -10,14 +10,15 @@ Built with [Eleventy 3](https://www.11ty.dev/) (`src/` → `_site/`), featuring 
 - **Syntax Highlighting:** Build-time [Shiki](https://shiki.style/) (`@shikijs/markdown-it`) using `catppuccin-latte` (light) and `tokyo-night` (dark), switched via CSS.
 - **Feeds:** Atom feed for notes at `/feed.xml` (`@11ty/eleventy-plugin-rss`).
 - **Analytics:** [Vexo](https://vexo.co).
-- **Hosting:** [GitHub Pages](https://pages.github.com) on `gh-pages` with custom domain (`CNAME: davidollerhead.com`).
+- **Hosting:** [Cloudflare Workers](https://workers.cloudflare.com/) (Static Assets) configured via [wrangler.jsonc](wrangler.jsonc) (`davidollerhead.com`).
 
 ## Local Development
 
 ```bash
 npm install
-npm run dev    # live-reloading dev server at http://localhost:8080/
-npm run build  # production build into _site/
+npm run dev         # live-reloading dev server at http://localhost:8080/
+npm run build       # production build into _site/
+npm run preview:cf  # build _site/ and serve locally via Wrangler
 ```
 
 ## Content
@@ -48,8 +49,9 @@ Edit `src/now.md` and bump the `updated` (`YYYY-MM-DD`) frontmatter date.
 
 ## Deployment & PR Previews
 
-- **Production:** Pushes to `main` (and manual `workflow_dispatch` runs) trigger [deploy.yml](.github/workflows/deploy.yml), which builds `_site/` (including `CNAME` and `.nojekyll`) and publishes it to the `gh-pages` branch while preserving `pr-preview/`.
-- **PR previews:** Pull requests trigger [pr-preview.yml](.github/workflows/pr-preview.yml), which builds the branch with `--pathprefix=/pr-preview/pr-<number>/` (rewriting URLs via `EleventyHtmlBasePlugin`), deploys it to `https://davidollerhead.com/pr-preview/pr-<number>/`, posts a sticky preview link on the PR, and removes the preview when the PR closes.
+- **Production:** Pushes to `main` (and manual `workflow_dispatch` runs) trigger [deploy.yml](.github/workflows/deploy.yml), which builds `_site/` (`npm run build`) and deploys to Cloudflare Workers via `npx wrangler deploy`.
+- **PR previews:** Pull requests trigger [pr-preview.yml](.github/workflows/pr-preview.yml), which builds `_site/`, deploys an isolated Cloudflare Workers Preview per PR (`npx wrangler preview --name "pr-<number>"`), posts a sticky preview link on the PR, and deletes the preview (`npx wrangler preview delete`) when the PR closes.
+- **Required GitHub Actions secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Archive & History
 
