@@ -11,6 +11,7 @@ import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
 import { minify as minifyHtml } from "html-minifier-terser";
 import markdownItLinkAttributes from "markdown-it-link-attributes";
+import readingTime from "eleventy-plugin-reading-time";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
@@ -18,6 +19,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
   eleventyConfig.addPlugin(schema);
+  eleventyConfig.addPlugin(readingTime);
   eleventyConfig.addPlugin(sitemap, {
     lastModifiedProperty: "updated",
     sitemap: {
