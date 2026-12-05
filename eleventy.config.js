@@ -11,7 +11,7 @@ import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
 import { minify as minifyHtml } from "html-minifier-terser";
 import markdownItLinkAttributes from "markdown-it-link-attributes";
-import site from "./src/_data/site.json" with { type: "json" };
+import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
