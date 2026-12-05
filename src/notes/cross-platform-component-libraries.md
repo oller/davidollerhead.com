@@ -2,7 +2,6 @@
 title: Cross-platform component libraries, trade-offs and approaches
 date: 2026-12-05
 description: Considering approaches for building cross-platform component libraries.
-draft: true
 ---
 
 I have this theory that if you lock a group of Frontend engineers in a room for long enough, they will inevitably come up with *another* component library.
