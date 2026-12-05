@@ -14,6 +14,7 @@
 
 ## Notes
 
+- [Cross-platform component libraries, trade-offs and approaches](https://davidollerhead.com/notes/cross-platform-component-libraries/): Considering approaches for building cross-platform component libraries.
 - [Mutation testing in the agentic age](https://davidollerhead.com/notes/mutation-testing/): Why deterministic mutation testing belongs in the standard verification loop for agent-driven work.
 
 ## Optional
