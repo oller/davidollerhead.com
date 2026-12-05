@@ -1,6 +1,6 @@
 /* TEAM */
 Author: David Ollerhead
-Role: Front End focused Engineering Manager
+Role: Front End focused Engineering Manager and Technical Lead
 Site: https://davidollerhead.com
 GitHub: https://github.com/oller
 LinkedIn: https://www.linkedin.com/in/davidollerhead/
