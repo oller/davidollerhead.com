@@ -137,6 +137,12 @@ export default async function (eleventyConfig) {
     });
   });
 
+  // Reading time estimate: ~230 wpm, typical adult silent reading of non-fiction
+  eleventyConfig.addFilter("readingTime", (html) => {
+    const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    return `${Math.max(1, Math.ceil(words / 230))} min`;
+  });
+
   eleventyConfig.addFilter("isoDate", (dateObj) => {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
     return d.toISOString().slice(0, 10);
