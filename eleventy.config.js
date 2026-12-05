@@ -11,7 +11,6 @@ import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
 import { minify as minifyHtml } from "html-minifier-terser";
 import markdownItLinkAttributes from "markdown-it-link-attributes";
-import readingTime from "eleventy-plugin-reading-time";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
@@ -19,7 +18,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
   eleventyConfig.addPlugin(schema);
-  eleventyConfig.addPlugin(readingTime);
   eleventyConfig.addPlugin(sitemap, {
     lastModifiedProperty: "updated",
     sitemap: {
@@ -137,6 +135,12 @@ export default async function (eleventyConfig) {
       day: "numeric",
       timeZone: "UTC",
     });
+  });
+
+  // Reading time estimate: ~230 wpm, typical adult silent reading of non-fiction
+  eleventyConfig.addFilter("readingTime", (html) => {
+    const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    return `${Math.max(1, Math.ceil(words / 230))} min`;
   });
 
   eleventyConfig.addFilter("isoDate", (dateObj) => {
