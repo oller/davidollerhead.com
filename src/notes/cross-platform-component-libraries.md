@@ -33,7 +33,9 @@ This gives you the lowest upfront tax, a single codebase, and web-speed updates.
 
 You author components once in a single abstraction that either owns the rendering pipeline on a shared canvas ([Flutter](https://flutter.dev/), [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)) or compiles to platform targets (React Native with [React Native for Web](https://necolas.github.io/react-native-web/) or [Tamagui](https://tamagui.dev/), or component compilers like [Mitosis](https://mitosis.builder.io/)).
 
-You get high code reuse and visual consistency without WebView compromises on mobile. The cost is a much heavier architectural bet: ecosystem lock-in and compromises on at least one platform. On the web in particular, canvas-rendered frameworks tend to bring heavy bundles, weak SEO, and awkward browser ergonomics. TODO: More to add here
+You get high code reuse and visual consistency without WebView compromises on mobile. The cost is a much heavier architectural bet: ecosystem lock-in and compromises on at least one platform. On the web in particular, canvas-rendered frameworks tend to bring heavy bundles, weak SEO, and awkward browser ergonomics.
+
+Unlike on the web, where a component library is just a dependency you drop into an app, unified UI layers tend to pull upward into owning your renderer, bundler, or entire app framework. That can work for a greenfield product, but it is a hard sell for a platform team serving existing web and native apps.
 
 ## Revisiting React Native and the "source of truth" problem
 
@@ -46,7 +48,7 @@ On paper, it is compelling. In practice, using React Native as your canonical UI
 - **Layout and styling are capped by [Yoga](https://yogalayout.dev/).** React Native's layout engine is flexbox-only. You give up CSS Grid, subgrid, container queries, and pseudo-elements unless you punch web-only escape hatches.
 - **Web semantics become opt-in.** On the web, `<button>`, `<a>`, `<form>`, keyboard navigation, and focus management are foundational. Starting from `<View>` and `<Text>` means bolting web semantics and accessibility back on rather than inheriting them.
 - **Real components diverge anyway.** Buttons, stacks, and typography unify cleanly. The moment you hit navigation, menus, modals, date pickers, or virtualized lists, platform conventions split, and you end up back in `.web.tsx` and `.native.tsx` files.
-- **The tax shifts to tooling.** Getting competitive web performance (SSR, hydration, bundle size) out of an RN-rooted system requires a complex compiler and dual bundler setup, which is its own ongoing maintenance cost.
+- **The tax shifts to tooling.** Getting competitive web performance (SSR, hydration, bundle size) out of an RN-rooted system requires a complex compiler and dual bundler setup, which is its own ongoing maintenance cost. Meta-frameworks like [One](https://onestack.dev/) try to collapse that split with a single [Vite](https://vite.dev/) pipeline for web and React Native (plus direct SwiftUI and Jetpack Compose escape hatches), but that turns a component-library choice into an all-in app-framework bet.
 
 The reason these tools start from React Native rather than HTML and CSS is asymmetry: mapping a small, strict subset onto the full power of the web is tractable, whereas mapping arbitrary HTML and CSS onto native views means rebuilding a browser engine.
 
