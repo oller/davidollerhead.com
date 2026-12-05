@@ -1,17 +1,17 @@
 ---
-title: The different approaches to cross-platform component libraries
-date: 2026-11-29
+title: Cross-platform component libraries, trade-offs and approaches
+date: 2026-12-05
 description: Considering approaches for building cross-platform component libraries.
 draft: true
 ---
 
 I have this theory that if you lock a group of Frontend engineers in a room for long enough, they will inevitably come up with *another* component library.
 
-On the web, at least, they are largely a solved problem. There are countless implementations to choose from, ranging from highly opinionated ([Material UI](https://mui.com/material-ui/), [Bootstrap](https://getbootstrap.com/)) to unstyled and customizable ([Radix](https://www.radix-ui.com/), [shadcn/ui](https://ui.shadcn.com/)). Pick your requirements, pick your poison: an engineer is never short of starting points.
+On the web, at least, they are largely a solved problem. There are countless implementations to choose from, ranging from visually opinionated ([material UI](https://mui.com/material-ui/), [chakra-ui](https://chakra-ui.com/)) to unstyled and customizable ([Radix](https://www.radix-ui.com/), [shadcn/ui](https://ui.shadcn.com/)). Pick your requirements, pick your poison: an engineer is never short of starting points.
 
 Component libraries are an enabling layer, not the product itself. In practice, they are a tax you pay on development so product teams can ship first-class experiences quickly. And as with any tax, you are incentivized to keep it as low as possible.
 
-The problem gets much more interesting when you need cross-platform support. Here, the trade-offs become more nuanced, while the upside for product velocity compounds.
+The problem gets much more interesting when you need true cross-platform support. Here, the trade-offs become more nuanced, while the upside for product velocity compounds.
 
 For this post, let's assume we want to ship a component library across the web, iOS, and Android. We'll park [React Native](https://reactnative.dev/) for a moment, though we will come back to it.
 
