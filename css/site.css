@@ -345,6 +345,11 @@ main {
 }
 
 .article-header .page-meta:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
   margin-top: 0;
   margin-bottom: 0.75rem;
 }
