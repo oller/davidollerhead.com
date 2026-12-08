@@ -5,9 +5,9 @@
     url: site.url
   },
   language: "en",
-  url: site.url + page.url,
-  title: title if (title and not isHome) else site.title,
-  description: description or site.description,
+  url: canonicalUrl,
+  title: metaTitle,
+  description: metaDescription,
   image: {},
   author: { name: site.author },
   published: (page.date | isoDate) if isNote else none
