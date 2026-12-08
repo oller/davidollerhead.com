@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  EleventyHtmlBasePlugin,
   IdAttributePlugin,
   InputPathToUrlTransformPlugin,
 } from "@11ty/eleventy";
@@ -13,7 +12,6 @@ import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
-  eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
   eleventyConfig.addPlugin(schema);
