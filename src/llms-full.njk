@@ -21,7 +21,7 @@ URL: {{ site.url }}{{ item.url }}
 {% if item.data.updated -%}
 Last updated: {{ item.data.updated | isoDate }}
 {% endif %}
-{{ item.inputPath | rawMarkdown | safe }}
+{{ item.rawInput | rawMarkdown | safe }}
   {%- endif %}
 {%- endfor %}
 {%- for note in collections.notes %}
@@ -35,5 +35,5 @@ Published: {{ note.date | isoDate }}
 {% if note.data.description -%}
 Summary: {{ note.data.description }}
 {% endif %}
-{{ note.inputPath | rawMarkdown | safe }}
+{{ note.rawInput | rawMarkdown | safe }}
 {%- endfor %}

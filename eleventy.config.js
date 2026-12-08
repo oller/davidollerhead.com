@@ -161,9 +161,8 @@ export default async function (eleventyConfig) {
     "&quot;": '"',
     "&#39;": "'",
   };
-  eleventyConfig.addFilter("rawMarkdown", (inputPath) => {
-    let md = fs.readFileSync(inputPath, "utf8");
-    md = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "");
+  eleventyConfig.addFilter("rawMarkdown", (rawInput = "") => {
+    let md = rawInput;
     md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
       const incPath = path.join("src/_includes", rel);
       if (!fs.existsSync(incPath)) return "";
