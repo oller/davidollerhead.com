@@ -13,7 +13,7 @@ updated: 2026-11-23
 
 ## Exploring
 
-I'm particularly interested in the cost-efficiency of AI usage. Too many engineers still default to Opus at max reasoning for everything, overlooking the efficiencies of good orchestration. Right now, I'm exploring ways to dynamically route and delegate tasks to the most cost-effective model using live benchmarks and real-time token pricing.
+I'm particularly interested in the cost-efficiency of AI usage. Too many engineers still default to Opus at max reasoning for everything, overlooking the efficiencies of good orchestration. Right now, I'm exploring ways to dynamically route and delegate tasks to the most cost-effective model using live benchmarks and real-time token pricing. Specifically in orgs or environments, where its not feasible to essentially delegate this to [OpenRouter](https://openrouter.ai/).
 
 Alongside that, I'm encouraging teams to bake [mutation testing](notes/mutation-testing.md) into the SDLC as a deterministic way to ensure AI-generated tests actually catch bugs, rather than agents baking in blind spots and inflating coverage.
 
