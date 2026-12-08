@@ -9,7 +9,6 @@ import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import schema from "@quasibit/eleventy-plugin-schema";
 import sitemap from "@quasibit/eleventy-plugin-sitemap";
 import Shiki from "@shikijs/markdown-it";
-import { minify as minifyHtml } from "html-minifier-terser";
 import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.js";
 
@@ -62,6 +61,7 @@ export default async function (eleventyConfig) {
 
   // Minify HTML output in production builds
   if (process.env.ELEVENTY_RUN_MODE === "build") {
+    const { minify: minifyHtml } = await import("html-minifier-terser");
     eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
       if (outputPath?.endsWith(".html")) {
         return minifyHtml(content, {
@@ -81,6 +81,8 @@ export default async function (eleventyConfig) {
       light: "catppuccin-latte",
       dark: "tokyo-night",
     },
+    langs: ["js", "ts", "jsx", "tsx", "html", "css", "json", "bash", "yaml", "diff", "md"],
+    fallbackLanguage: "text",
     defaultColor: "light-dark()",
     colorsRendering: "none",
   });
