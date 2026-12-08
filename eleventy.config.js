@@ -29,6 +29,11 @@ export default async function (eleventyConfig) {
       limit: 0,
       sort: "descending",
     },
+    templateData: {
+      sitemap: {
+        ignore: true,
+      },
+    },
     metadata: {
       language: "en",
       title: `${site.title} - Notes`,
@@ -119,13 +124,6 @@ export default async function (eleventyConfig) {
     return collectionApi
       .getFilteredByGlob("src/notes/*.md")
       .sort((a, b) => b.date - a.date);
-  });
-
-  // Collection: HTML pages eligible for sitemap.xml
-  eleventyConfig.addCollection("sitemap", (collectionApi) => {
-    return collectionApi
-      .getAll()
-      .filter((item) => item.url && !/\.(?:xml|json|txt|md)$/i.test(item.url));
   });
 
   // Date formatting filters (UTC so dates don't shift by timezone)
