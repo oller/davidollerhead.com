@@ -185,6 +185,7 @@ export default async function (eleventyConfig) {
     dir: {
       input: "src",
       output: "_site",
+      layouts: "_includes/layouts",
     },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
