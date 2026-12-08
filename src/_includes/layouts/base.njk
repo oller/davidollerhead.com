@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if title and not isHome %}{{ title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ description or site.description }}" />
+  <title>{{ documentTitle }}</title>
+  <meta name="description" content="{{ metaDescription }}" />
   <meta name="author" content="{{ site.author }}" />
   <link rel="author" href="/humans.txt" />
   <meta name="color-scheme" content="light dark" />
@@ -20,7 +20,7 @@
     } catch {}
   </script>
   {% if page.url and page.url != "/404.html" -%}
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+  <link rel="canonical" href="{{ canonicalUrl }}" />
   {% include "open-graph.njk" %}
   {% include "json-ld.njk" %}
   {% endif -%}
