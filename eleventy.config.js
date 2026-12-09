@@ -110,8 +110,6 @@ export default async function (eleventyConfig) {
 
   // Passthrough copy root static files and assets
   eleventyConfig.addPassthroughCopy({
-    "CNAME": "CNAME",
-    ".nojekyll": ".nojekyll",
     "src/favicon.svg": "favicon.svg",
   });
   eleventyConfig.addPassthroughCopy("src/css");
