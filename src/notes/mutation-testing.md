@@ -8,7 +8,7 @@ extraJs: /js/mutation-demo.js
 
 We barely write our code anymore. Increasingly, we barely write our tests either.
 
-When the same coding agent writes both the implementation and the test suite, it brings the same assumptions to both. Any blind spot in the logic gets mirrored in the assertions, and bugs can get locked in behind a Potemkin facade of green ticks ✅. Worse, we tend to skim-review generated tests far more lightly than production code, so weak assertions can slip straight through.
+When the same coding agent writes both the implementation and the test suite, it brings the same assumptions to both. Any blind spot in the logic gets mirrored in the assertions, and bugs can get locked in behind a [Potemkin](https://en.wikipedia.org/wiki/Potemkin_village) facade of green ticks ✅. Worse, we tend to skim-review generated tests far more lightly than production code, so weak assertions can slip straight through.
 
 Code coverage does not save us here. Line coverage only tells you that a line executed during a test run, not that an assertion would actually fail if that line changed. An agent can hit 100% coverage effortlessly while verifying almost nothing.
 
