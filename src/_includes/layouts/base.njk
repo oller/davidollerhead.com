@@ -27,18 +27,11 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.xml" />
   <link rel="alternate" type="application/feed+json" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.json" />
   <script src="https://www.vexo.co/analytics.js" defer></script>
-  <link rel="stylesheet" href="/css/site.css" />
-  <script src="/js/theme.js" defer></script>
-  {% if isHome -%}
-  <link rel="stylesheet" href="/css/home.css" />
-  <script src="/js/console.js" defer></script>
-  {% endif -%}
-  {% if extraCss -%}
-  <link rel="stylesheet" href="{{ extraCss }}" />
-  {% endif -%}
-  {% if extraJs -%}
-  <script src="{{ extraJs }}" defer></script>
-  {% endif -%}
+  <style>
+{{ "/css/site.css" | inlineAsset | safe }}
+{% if isHome -%}{{ "/css/home.css" | inlineAsset | safe }}{% endif -%}
+{% if extraCss -%}{{ extraCss | inlineAsset | safe }}{% endif -%}
+  </style>
 </head>
 
 <body{% if isHome %} class="home"{% endif %}>
@@ -116,6 +109,13 @@
         </div>
       </div>
     </footer>
+    <script>{{ "/js/theme.js" | inlineAsset | safe }}</script>
+    {% if isHome -%}
+    <script>{{ "/js/console.js" | inlineAsset | safe }}</script>
+    {% endif -%}
+    {% if extraJs -%}
+    <script>{{ extraJs | inlineAsset | safe }}</script>
+    {% endif -%}
 </body>
 
 </html>
