@@ -14,7 +14,7 @@
 
 ## Notes
 
-- [The line between developer autonomy and another markdown file](https://davidollerhead.com/notes/the-line-between-developer-autonomy-and-skills/): How to tread the line between developer autonomy and skills in a world where agents can write code for you.
+- [The line between developer autonomy and another markdown file](https://davidollerhead.com/notes/the-line-between-developer-autonomy-and-skills/): How to tread the line between developer autonomy and shared agent skills in a world where agents can write code for you.
 - [The cross-platform component library tax](https://davidollerhead.com/notes/cross-platform-component-libraries/): Every cross-platform component library moves the tax somewhere. The real choice is which layer to share.
 - [Mutation testing in the agentic age](https://davidollerhead.com/notes/mutation-testing/): Why deterministic mutation testing belongs in the standard verification loop for agent-driven work.
 
