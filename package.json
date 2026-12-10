@@ -14,8 +14,8 @@
     "@quasibit/eleventy-plugin-schema": "^1.14.0",
     "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
     "@shikijs/markdown-it": "^4.6.0",
+    "esbuild": "^0.28.2",
     "html-minifier-terser": "^7.2.0",
-    "lightningcss": "^1.33.0",
     "markdown-it-link-attributes": "^4.0.1"
   }
 }
