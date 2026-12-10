@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if title and not isHome %}{{ title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ description or site.description }}" />
+  <title>{{ documentTitle }}</title>
+  <meta name="description" content="{{ metaDescription }}" />
   <meta name="author" content="{{ site.author }}" />
   <link rel="author" href="/humans.txt" />
   <meta name="color-scheme" content="light dark" />
@@ -20,7 +20,7 @@
     } catch {}
   </script>
   {% if page.url and page.url != "/404.html" -%}
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+  <link rel="canonical" href="{{ canonicalUrl }}" />
   {% include "open-graph.njk" %}
   {% include "json-ld.njk" %}
   {% endif -%}
@@ -42,11 +42,6 @@
 </head>
 
 <body{% if isHome %} class="home"{% endif %}>
-    {% if isHome -%}
-    <div class="lost-banner" role="status">
-      <p>I've lost my laptop. If you've found it, please call <a href="tel:+447793731745">07793 731 745</a>.</p>
-    </div>
-    {% endif -%}
     <header class="site-header">
       {% if not isHome -%}
       <a href="/" class="site-brand" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg></a>

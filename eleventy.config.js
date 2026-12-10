@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  EleventyHtmlBasePlugin,
   IdAttributePlugin,
   InputPathToUrlTransformPlugin,
 } from "@11ty/eleventy";
@@ -13,7 +12,6 @@ import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
-  eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
   eleventyConfig.addPlugin(schema);
@@ -28,6 +26,11 @@ export default async function (eleventyConfig) {
       name: "notes",
       limit: 0,
       sort: "descending",
+    },
+    templateData: {
+      sitemap: {
+        ignore: true,
+      },
     },
     metadata: {
       language: "en",
@@ -121,13 +124,6 @@ export default async function (eleventyConfig) {
       .sort((a, b) => b.date - a.date);
   });
 
-  // Collection: HTML pages eligible for sitemap.xml
-  eleventyConfig.addCollection("sitemap", (collectionApi) => {
-    return collectionApi
-      .getAll()
-      .filter((item) => item.url && !/\.(?:xml|json|txt|md)$/i.test(item.url));
-  });
-
   // Date formatting filters (UTC so dates don't shift by timezone)
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
@@ -161,9 +157,8 @@ export default async function (eleventyConfig) {
     "&quot;": '"',
     "&#39;": "'",
   };
-  eleventyConfig.addFilter("rawMarkdown", (inputPath) => {
-    let md = fs.readFileSync(inputPath, "utf8");
-    md = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, "");
+  eleventyConfig.addFilter("rawMarkdown", (rawInput = "") => {
+    let md = rawInput;
     md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
       const incPath = path.join("src/_includes", rel);
       if (!fs.existsSync(incPath)) return "";
@@ -185,6 +180,7 @@ export default async function (eleventyConfig) {
     dir: {
       input: "src",
       output: "_site",
+      layouts: "_includes/layouts",
     },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
