@@ -1,21 +1,4 @@
-// Console easter egg: mirrors the homepage's raised D and O using CSS
-// light-dark() so shading adapts automatically to DevTools light/dark mode.
-(() => {
-  const base = "font:11px/1.05 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;";
-  const tone = (l, d) => `${base}color:${l};color:light-dark(${l},${d})`;
-
-  const shades = {
-    1: ["█", "#a6a9ae", "#232528"],
-    2: ["█", "#b8bbbf", "#2d2f33"],
-    3: ["█", "#c8cacd", "#383a3e"],
-    4: ["█", "#d5d7da", "#46484c"],
-    5: ["█", "#e2e3e5", "#56595e"],
-    6: ["█", "#ededef", "#686b70"],
-    a: ["·", "#bcbfc4", "#141518"],
-    b: ["░", "#9ea1a6", "#0d0e10"],
-  };
-
-  const art = `
+(()=>{const e="font:11px/1.05 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;",c=(a,o)=>`${e}color:${a};color:light-dark(${a},${o})`,n={1:["\u2588","#a6a9ae","#232528"],2:["\u2588","#b8bbbf","#2d2f33"],3:["\u2588","#c8cacd","#383a3e"],4:["\u2588","#d5d7da","#46484c"],5:["\u2588","#e2e3e5","#56595e"],6:["\u2588","#ededef","#686b70"],a:["\xB7","#bcbfc4","#141518"],b:["\u2591","#9ea1a6","#0d0e10"]},s=`
   666666666666              666666666
   65555555555566          6655555555566
   6544444444444556      65544444444444556
@@ -27,15 +10,6 @@
  a22222222222222baaa  aaab2222222222222baaa
  a111111111111bbaaa    aaabb111111111bbaaa
  aabbbbbbbbbbbaaa        aaabbbbbbbbbaaa
- aaaaaaaaaaaaa              aaaaaaaaa`;
+ aaaaaaaaaaaaa              aaaaaaaaa`,b=[e],t=s.replace(/([1-6ab])\1*/g,(a,o)=>{const[d,l,r]=n[o];return b.push(c(l,r)),`%c${d.repeat(a.length)}`});b.push(c("#5f6368","#9aa0a6")),console.log(`%c${t}
 
-  const styles = [base];
-  const body = art.replace(/([1-6ab])\1*/g, (run, k) => {
-    const [glyph, light, dark] = shades[k];
-    styles.push(tone(light, dark));
-    return `%c${glyph.repeat(run.length)}`;
-  });
-
-  styles.push(tone("#5f6368", "#9aa0a6"));
-  console.log(`%c${body}\n\n%c`, ...styles);
-})();
+%c`,...b)})();
