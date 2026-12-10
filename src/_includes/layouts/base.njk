@@ -3,12 +3,8 @@
 
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ documentTitle }}</title>
-  <meta name="description" content="{{ metaDescription }}" />
-  <meta name="author" content="{{ site.author }}" />
-  <link rel="author" href="/humans.txt" />
   <meta name="color-scheme" content="light dark" />
   <script>
     // Apply saved theme override before first paint to avoid a flash
@@ -19,6 +15,16 @@
       }
     } catch {}
   </script>
+  <style>
+{{ "/css/site.css" | inlineAsset | safe }}
+{% if isHome -%}{{ "/css/home.css" | inlineAsset | safe }}{% endif -%}
+{% if extraCss -%}{{ extraCss | inlineAsset | safe }}{% endif -%}
+  </style>
+  <script src="https://www.vexo.co/analytics.js" defer></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="{{ metaDescription }}" />
+  <meta name="author" content="{{ site.author }}" />
+  <link rel="author" href="/humans.txt" />
   {% if page.url and page.url != "/404.html" -%}
   <link rel="canonical" href="{{ canonicalUrl }}" />
   {% include "open-graph.njk" %}
@@ -26,12 +32,6 @@
   {% endif -%}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.xml" />
   <link rel="alternate" type="application/feed+json" title="{{ site.title }} - Notes" href="{{ site.url }}/feed.json" />
-  <script src="https://www.vexo.co/analytics.js" defer></script>
-  <style>
-{{ "/css/site.css" | inlineAsset | safe }}
-{% if isHome -%}{{ "/css/home.css" | inlineAsset | safe }}{% endif -%}
-{% if extraCss -%}{{ extraCss | inlineAsset | safe }}{% endif -%}
-  </style>
 </head>
 
 <body{% if isHome %} class="home"{% endif %}>
