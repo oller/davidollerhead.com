@@ -116,6 +116,23 @@
         </div>
       </div>
     </footer>
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/feed.*" } },
+                { "not": { "href_matches": "/*.txt" } },
+                { "not": { "href_matches": "/*.xml" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
 </body>
 
 </html>
