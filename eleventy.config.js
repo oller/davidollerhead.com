@@ -62,7 +62,7 @@ export default async function (eleventyConfig) {
     }
   });
 
-  // Minify HTML output in production builds
+  // Minify HTML and CSS output in production builds
   if (process.env.ELEVENTY_RUN_MODE === "build") {
     const { minify: minifyHtml } = await import("html-minifier-terser");
     eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
@@ -77,6 +77,25 @@ export default async function (eleventyConfig) {
       }
       return content;
     });
+
+    const { transform: transformCss } = await import("lightningcss");
+    eleventyConfig.addTemplateFormats("css");
+    eleventyConfig.addExtension("css", {
+      outputFileExtension: "css",
+      getData: () => ({ eleventyExcludeFromCollections: true }),
+      compile(inputContent, inputPath) {
+        return () => {
+          const { code } = transformCss({
+            filename: inputPath,
+            code: Buffer.from(inputContent),
+            minify: true,
+          });
+          return code.toString();
+        };
+      },
+    });
+  } else {
+    eleventyConfig.addPassthroughCopy("src/css");
   }
 
   const shikiPlugin = await Shiki({
@@ -114,7 +133,6 @@ export default async function (eleventyConfig) {
     ".nojekyll": ".nojekyll",
     "src/favicon.svg": "favicon.svg",
   });
-  eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
 
   // Collection: notes sorted reverse-chronologically by date
