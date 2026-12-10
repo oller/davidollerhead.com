@@ -1,0 +1,205 @@
+# David Ollerhead
+
+> Front End focused Technical Lead and Engineering Manager at JPMorganChase. Personal site with a /now page and technical notes on front-end engineering, architecture, and agentic workflows.
+
+- Website: https://davidollerhead.com/
+- GitHub: https://github.com/oller
+- LinkedIn: https://www.linkedin.com/in/davidollerhead/
+
+---
+
+## Now
+
+URL: https://davidollerhead.com/now/
+Last updated: 2026-11-23
+
+## Work
+
+- **Server-driven UI:** Multi-platform, design-agnostic architecture supporting full user flows, including data collection, validation, and resilient networking.
+- **Cross-platform component libraries:** Spanning Web, React Native, and native, with accessibility, performance, and agentic generation treated as first-class citizens.
+- **Vulnerability management:** Deterministic workflows to speed up dependency updates across large organisations.
+
+## Exploring
+
+I'm particularly interested in the cost-efficiency of AI usage. Too many engineers still default to Opus at max reasoning for everything, overlooking the efficiencies of good orchestration. Right now, I'm exploring ways to dynamically route and delegate tasks to the most cost-effective model using live benchmarks and real-time token pricing. Specifically in orgs or environments, where its not feasible to essentially delegate this to [OpenRouter](https://openrouter.ai/).
+
+Alongside that, I'm encouraging teams to bake [mutation testing](https://davidollerhead.com/notes/mutation-testing/) into the SDLC as a deterministic way to ensure AI-generated tests actually catch bugs, rather than agents baking in blind spots and inflating coverage.
+
+## Reading
+
+On a colleague's recommendation, I'm currently reading *[The Peregrine](https://www.goodreads.com/en/book/show/1071726.The_Peregrine)* by J.A. Baker.
+
+With twin toddlers and a cycle commute, convenience has pushed me down the audiobook route. Having David Attenborough narrate makes that an easy compromise.
+
+## Tinkering
+
+I'm still experimenting with [VimGym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
+
+I've been using Grokbot to offload mundane tasks (home insurance quotes, energy renewals) and claw some time back. Having an always-on Grok virtual machine opens up some interesting automation opportunities.
+
+Finally, building out this site with [Eleventy](https://www.11ty.dev/), working to ensure a perfect Lighthouse score 💯. Keeping AI usage minimal along the way has been a welcome chance to hone my Vim motions.
+
+---
+
+## The line between developer autonomy and another markdown file
+
+URL: https://davidollerhead.com/notes/the-line-between-developer-autonomy-and-skills/
+Published: 2026-12-10
+Summary: How to tread the line between developer autonomy and shared agent skills in a world where agents can write code for you.
+
+Agentic coding has given us a lot, but it has also taken a lot away.
+
+The bottleneck of only being able to work at the speed you can type, the time that afforded you to think more deeply about what you were working on, the satisfaction of solving a problem with your own hands, the pride in your craft, the skills you developed along the way. Not to mention the autonomy to make decisions about how to solve problems.
+
+Software engineering can be an incredibly intellectually satisfying profession, and to the right curious minds it can make such a fulfilling and wonderful career. There's a reason some developers work a full-time job then go home and work on their side projects, or maintain open source projects. It's a passion. I often try and think about equivalent professions. Do accountants go home and do more accounting for fun?
+
+__This is not going to be another blog post about [Deep Blue](https://simonwillison.net/2026/Feb/15/deep-blue/), mourning the loss of the craft to agents that we collectively trained with our own hands. It could be though...__
+
+I recently came across a great line, something along the lines of:
+
+> Writing software used to create two things: the actual software and a smarter engineer.
+
+All the while we thought we were changing the code, it was also changing us ![mind blown](https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043).
+
+Which draws me to the topic of this post. When managing a team of <abbr title="Individual Contributor">IC</abbr> engineers, I often think about and empathise with how quickly their day-to-day has changed.
+
+The game has shifted from writing elegant code to orchestration, context management, skills, prompt engineering, and working at a higher level of abstraction. Additionally, the velocity of work now can leave the gatekeepers who care about quality inundated with reviewing sloppy PRs.
+
+As an engineering manager, this puts you in a tricky spot. You can see how much autonomy ICs have lost in a very short space of time, and you want to protect whatever room is left for them to experiment, express themselves, and scratch that engineering itch. These days, that itch gets scratched in the agentic engineering layer: tinkering with custom workflows, testing out new tooling, and figuring out how to get the best out of their agents. Giving people the space to play there matters, because it is where a lot of the sense of craft and ownership has moved.
+
+At the same time, you still have a team and a shared codebase to look after. Inevitably, you land on patterns, guardrails, and skills that everyone agrees are genuinely beneficial. Once something reaches that point, it shouldn't just live in one engineer's local setup. It ought to be checked into version control, either co-located with the code or in a sibling repo, so everyone gets the benefit and the codebase stays coherent.
+
+The challenge is knowing where to draw that line. Every time you standardise a workflow or commit another markdown file to steer the agents, you trade a little bit of individual autonomy for team consistency. Standardise too aggressively and you risk suffocating the exact curiosity and experimentation that makes good engineers care in the first place. Leave it completely open and gaps can widen in the team, quality drifts, those same quality-minded reviewers end up wading through sloppy PRs, and hard-won lessons stay `.gitignore`'d on one engineer's machine.
+
+The best balance I've found so far is to be picky about what earns a place in the repo. Co-locate the things that protect the codebase and have genuine buy-in from the team, and leave the rest alone. Some of my teams have introduced biweekly knowledge-sharing sessions where people simply discuss their latest AI experiments, workflows, and ways of working. These have been really fruitful: they give engineers an outlet to share what they've been tinkering with, let good ideas spread naturally, and make it easy to pull patterns into the shared toolkit once the team agrees they're worth keeping, rather than imposing them from the top down.
+
+After all, if agents are writing the software now, we in positions of leadership still have a duty to ensure the output of this process is smarter engineers.
+
+---
+
+## The cross-platform component library tax
+
+URL: https://davidollerhead.com/notes/cross-platform-component-libraries/
+Published: 2026-12-05
+Summary: Every cross-platform component library moves the tax somewhere. The real choice is which layer to share.
+
+I have this theory that if you lock a group of front-end engineers in a room for long enough, they will inevitably come up with *another* component library.
+
+On the web, at least, they are largely a solved problem. There are countless implementations to choose from, ranging from visually opinionated ([Material UI](https://mui.com/material-ui/), [Chakra UI](https://chakra-ui.com/)) to unstyled primitives ([Radix](https://www.radix-ui.com/)) and copy-in-and-own code ([shadcn/ui](https://ui.shadcn.com/)). Pick your requirements, pick your poison: an engineer is never short of starting points.
+
+Cross-platform is where the problem goes from trivial plug and play, to a smorgasbord of trade-offs.
+
+Component libraries are an enabling layer, not the product itself. In practice, they are a tax you pay on development so product teams can ship first-class experiences quickly. And as with any tax, you are incentivised to keep it as low as possible.
+
+For this post, let's assume we want to ship a component library across the web, iOS, and Android, and that, like most large orgs, we already have established web and native apps (and teams) to serve.
+
+## Three approaches
+
+Let's ignore the tooling for a moment. Almost every cross-platform setup falls into one of three models:
+
+### 1. Shared tokens and specs, separate native implementations
+
+You share the design language, not the UI code. A single source of truth for design tokens (via [Style Dictionary](https://styledictionary.com/) or [Tokens Studio](https://tokens.studio/)) compiles into CSS variables, Swift constants, and [Jetpack Compose](https://developer.android.com/develop/ui/compose) theme objects, alongside shared component specs and API conventions. Each platform team then builds and maintains its own idiomatic library (Web, [SwiftUI](https://developer.apple.com/swiftui/)/[UIKit](https://developer.apple.com/documentation/uikit), Jetpack Compose).
+
+This is how [Material Design 3](https://m3.material.io/), [Microsoft Fluent UI](https://developer.microsoft.com/fluentui), and most large-org design systems work. You get the best native UX, accessibility, and performance, at the highest tax: paying to implement every component three times and telling real behavioural drift apart from legitimate platform differences.
+
+### 2. Web-first (WebViews and hybrid shells)
+
+You build the component library once using web technologies (HTML, CSS, JS, or Web Components) and ship it on iOS and Android inside WebViews, often styled to mimic platform conventions ([Ionic](https://ionicframework.com/), [Framework7](https://framework7.io/)) or wrapped in native navigation shells ([Capacitor](https://capacitorjs.com/), [Hotwire Native](https://native.hotwired.dev/)).
+
+This gives you the lowest upfront tax, a single codebase, and web-speed updates. You pay for it in native feel: gestures, navigation, scrolling, startup overhead, and awkward bridges to native APIs.
+
+### 3. Unified cross-platform UI layer (shared renderer or compiler)
+
+You author components once in a single abstraction that either owns the rendering pipeline on a shared canvas ([Flutter](https://flutter.dev/), [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)) or maps onto each platform's own primitives ([React Native](https://reactnative.dev/) with [React Native for Web](https://necolas.github.io/react-native-web/) or [Tamagui](https://tamagui.dev/)).
+
+You get high code reuse and visual consistency without WebView compromises on mobile. The cost is a much heavier architectural bet: ecosystem lock-in and compromises on at least one platform. On the web in particular, canvas-rendered frameworks tend to bring heavy bundles, weak SEO, and awkward browser ergonomics.
+
+Unlike on the web, where a component library is just a dependency you drop into an app, unified UI layers tend to pull upward into owning your renderer, bundler, or entire app framework. That can work for a greenfield product, but it is a hard sell for a platform team serving existing web and native apps. Before you even hit technical limits, you hit an organisational one: ask a SwiftUI engineer to debug a cross-platform bundler or bridge and they will quietly route around the library and write their own anyway.
+
+## Revisiting React Native and the "source of truth" problem
+
+Whenever a web-heavy org stares down that 3x build cost, someone inevitably pitches React Native as the shortcut. React Native for Web (RNW) and Tamagui are an interesting corner of that third approach because they try to run one React codebase on both native mobile and the DOM.
+
+RNW treats React Native's core primitives (`<View>`, `<Text>`, `<Pressable>`) as a universal UI language and maps them to HTML and atomic CSS at runtime. Tamagui builds on this with an optimising compiler that statically flattens component trees into plain `<div>`s, CSS variables, real `:hover` states, and media queries on the web, while hoisting static styles on native. It also adds adaptive escapes like `<Adapt>` so a Popover can become a bottom sheet on touch devices.
+
+On paper, it is compelling. In practice, using React Native as your canonical UI language comes with a fundamental flaw: it makes the lowest common denominator your source of truth, and the web pays the price.
+
+- **Layout and styling are capped by [Yoga](https://yogalayout.dev/).** Yoga and React Native's style model implement a narrow slice of CSS: no cascade, no container queries, and no pseudo-elements unless you punch web-only escape hatches.
+- **Web semantics become opt-in.** On the web, `<button>`, `<a>`, `<form>`, keyboard navigation, and focus management are foundational. Starting from `<View>` and `<Text>` means bolting web semantics and accessibility back on rather than inheriting them.
+- **Real components diverge anyway.** Buttons, stacks, and typography unify cleanly. The moment you hit navigation, menus, modals, date pickers, or virtualised lists, platform conventions split, and you end up back in `.web.tsx` and `.native.tsx` files. And that split is usually the right call: users want shared brand and intent, not identical widgets that feel slightly wrong on every platform.
+- **The tax shifts to tooling.** Getting competitive web performance (SSR, hydration, bundle size) out of an RN-rooted system requires a complex compiler and dual bundler setup, which is its own ongoing maintenance cost. Meta-frameworks like [One](https://onestack.dev/) try to collapse that split with a single [Vite](https://vite.dev/) pipeline for web and React Native (plus direct SwiftUI and Jetpack Compose escape hatches), but that turns a component-library choice into an all-in app-framework bet.
+
+The reason these tools start from React Native rather than HTML and CSS is asymmetry: mapping a small, strict subset onto the full power of the web is tractable, whereas mapping arbitrary HTML and CSS onto native views means rebuilding a browser engine.
+
+Meta hit the same wall and built **[React Strict DOM](https://github.com/facebook/react-strict-dom)** (paired with [StyleX](https://stylexjs.com/)) to flip the authoring syntax back to a strict subset of web standards (`<html.div>`, standard CSS property names) that compiles to both the DOM and React Native. The subset ceiling remains, so the asymmetry is still there, but at least the web stops feeling like a foreign target. Outside of Meta, though, it is nowhere near a realistic enterprise bet yet: it is still pre-1.0 (`0.0.x`), and gaps like `<svg>`, virtualisation, and native accessibility mapping remain. Just as importantly, it still targets React Native on mobile, not SwiftUI or Jetpack Compose.
+
+## Where that leaves large teams today
+
+Once you genuinely need web alongside true native iOS and Android apps, there is still no credible "write once, ship everywhere" component library. Every shared-UI framework asks you to degrade at least one platform.
+
+As a result, most large companies stop trying to unify rendered UI code and instead decide *which layer* to share:
+
+- **Shared tokens and contracts (the default).** Accept the 3x UI build cost and automate everything around it: the [Design Tokens Community Group](https://www.designtokens.org/) (DTCG) format, [Figma Code Connect](https://developers.figma.com/docs/code-connect/), and shared prop APIs. This is also where agentic generation helps most: tokens, specs, and Code Connect mappings are exactly the structured context agents need to draft idiomatic SwiftUI, Compose, and web implementations, shifting much of that 3x from writing code to reviewing it.
+- **Hybrid by surface.** Keep flagship journeys 100% native, and serve web-built screens in WebViews for long-tail, low-frequency flows like settings, billing, or help centres. The tax is running two stacks, and the seams show wherever a native screen hands off to a WebView.
+- **Native components with Server-Driven UI (SDUI).** Keep leaf components native on each platform, and share screen layout and composition from the backend. You still build `Button` three times, but you remove the coordination tax of shipping screens across three platforms and app store review cycles. The tax moves to the schema: every layout must stay renderable by app versions already in users' hands, and your backend is now part of your UI.
+- **Shared headless logic, native rendering.** Move state machines, validation, and business rules into a shared core ([Kotlin Multiplatform](https://kotlinlang.org/multiplatform/) or Rust) while keeping views idiomatic. It sits a layer below UI primitives rather than inside a component library: you still write the UI three times, yet you stop behavioural drift, which is usually the hardest part to maintain. The tax is the boundary: bindings into each platform, and a weaker web story, since KMP and Rust reach the browser via JS or Wasm builds that few web teams want to own.
+
+Agents make writing a component three times cheaper, not free: three generated implementations will drift just as reliably as three hand-written ones unless conformance tests or visual diffs against shared fixtures hold them to the same spec. Stop hunting for the framework that erases the tax. Pick the layer worth sharing for your org (tokens, logic, layout schemas, or rendered UI), and be honest about who gets the dreaded brown letter.
+
+---
+
+## Mutation testing in the agentic age
+
+URL: https://davidollerhead.com/notes/mutation-testing/
+Published: 2026-11-27
+Summary: Why deterministic mutation testing belongs in the standard verification loop for agent-driven work.
+
+We barely write our code anymore. Increasingly, we barely write our tests either.
+
+When the same coding agent writes both the implementation and the test suite, it brings the same assumptions to both. Any blind spot in the logic gets mirrored in the assertions, and bugs can get locked in behind a [Potemkin](https://en.wikipedia.org/wiki/Potemkin_village) facade of green ticks ✅. Worse, we tend to skim-review generated tests far more lightly than production code, so weak assertions can slip straight through.
+
+Code coverage does not save us here. Line coverage only tells you that a line executed during a test run, not that an assertion would actually fail if that line changed. An agent can hit 100% coverage effortlessly while verifying almost nothing.
+
+So, how do we test our tests?
+
+## What mutation testing actually does
+
+Mutation testing takes a programmatic, rule-based approach with zero AI inference involved.  This means its cheap, deterministic and what programming used to be...
+
+A mutation testing tool parses your source code, introduces a single small breaking change (a *mutant*), and runs your test suite against it in isolation:
+
+- **Tests fail:** the mutant is **killed**. Your suite noticed the broken behaviour.
+- **Tests pass:** the mutant **survives**. Something meaningful changed and nothing complained.
+
+The tool repeats this at scale across common bug patterns: flipping `>=` to `>`, swapping `&&` for `||`, forcing a condition to `true`, or deleting a statement altogether. Your mutation score is the percentage of mutants your tests kill. 
+
+## See it in action
+
+Take a simple function that checks whether someone is 18 or older to vote. We already have a passing test with 100% line coverage. Step through what happens when mutation testing breaks the code in small ways while the test stays unchanged.
+
+> Interactive walkthrough summary: With only canVote(30) tested, line coverage is 100% but two of three mutants survive (age > 18 and true), leaving a 33% mutation score. Adding assertions for age 18 and age 17 kills all three mutants and lifts the mutation score to 100%.
+
+## Why it pairs so well with agents
+
+Ironically, agents often cause the widening gap between test coverage and real test quality, yet mutation testing turns closing it into a task they excel at.
+
+A surviving mutant report is not a vague prompt to "write better tests". It hands an agent:
+
+- **An exact target:** the file, the line, and the specific mutation that went unnoticed.
+- **A scoped task:** add or tighten an assertion so that this change breaks the suite.
+- **Deterministic feedback:** the original code passes, and the mutated code fails.
+
+There is no guesswork and no second LLM opining on whether a test suite "looks thorough". Either the mutant dies or it does not.
+
+## Part of the standard SDLC loop
+
+Running mutation testing across an entire codebase is slow, because executing a suite against hundreds or thousands of mutants adds up quickly. Modern tools make this practical, though: incremental runs cache previous results and only mutate changed code, making diff-scoped PR checks viable alongside broader scheduled runs.
+
+A few habits can keep it useful rather than noisy:
+
+- **Match the scope to the cadence.** Use incremental, diff-scoped runs on pull requests to catch weak tests as code lands, and save full codebase runs for nightly or weekly jobs.
+- **Treat scores as advisory.** Not every surviving mutant needs a test. Some are equivalent mutants that do not change observable behaviour, and others point to dead code worth deleting. Chasing 100% creates busywork; tracking trends and surfacing weak files creates signal.
+- **Close the loop cleanly.** Feed genuine survivors back into the workflow as small, targeted test fixes, and review them with the mutation diff right beside the test change.
+
+Mature tooling already exists across most stacks ([Stryker](https://stryker-mutator.io/) for JS/TS and C#, [PIT](https://pitest.org/) for Java, [mutmut](https://github.com/boxed/mutmut) for Python). As agent-written code becomes the default, linters, typecheckers, and unit tests are no longer enough on their own. Deterministic mutation testing belongs right beside them as a standard part of the verification loop.
