@@ -16,7 +16,7 @@ I recently came across a great line, something along the lines of:
 
 > Writing software used to create 2 things, the actual software and a smarter engineer.
 
-All the while we thought we were changing the code, it was also changing us ![image](https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043).  We are, to a degree, professional pedants.
+All the while we thought we were changing the code, it was also changing us ![image](https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043).
 
 Which draws me to the topic of this post. When managing a team of <abbr title="Individual Contributor">IC</abbr> engineers, I often think about and empathise with how quickly their day-to-day has changed.
 
