@@ -12,6 +12,8 @@ import Shiki from "@shikijs/markdown-it";
 import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.js";
 
+const READING_TIME_WPM = 230; // typical adult silent reading
+
 export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
@@ -136,13 +138,12 @@ export default async function (eleventyConfig) {
     });
   });
 
-  // Reading time estimate: ~230 wpm, typical adult silent reading of non-fiction
   eleventyConfig.addFilter("readingTime", (html) => {
     const words = html
       .replace(/<[^>]+>/g, " ")
       .split(/\s+/)
       .filter(Boolean).length;
-    return `${Math.max(1, Math.ceil(words / 230))} min`;
+    return `${Math.max(1, Math.ceil(words / READING_TIME_WPM))} min`;
   });
 
   eleventyConfig.addFilter("isoDate", (dateObj) => {
