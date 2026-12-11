@@ -13,9 +13,6 @@ import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.js";
 
 export default async function (eleventyConfig) {
-  // Keep top-level registration: Eleventy 3 only records top-level addPlugin()
-  // calls in this.plugins, so nested calls inside feedPlugin/rssPlugin do not
-  // deduplicate and otherwise stack pathPrefix 4x on PR previews.
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(IdAttributePlugin);
   eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
@@ -113,21 +110,19 @@ export default async function (eleventyConfig) {
 
   // Passthrough copy root static files; CSS and JS are inlined into HTML
   eleventyConfig.addPassthroughCopy({
-    "CNAME": "CNAME",
+    CNAME: "CNAME",
     ".nojekyll": ".nojekyll",
     "src/favicon.svg": "favicon.svg",
   });
   eleventyConfig.addWatchTarget("src/css");
   eleventyConfig.addWatchTarget("src/js");
   eleventyConfig.addFilter("inlineAsset", (assetPath) =>
-    fs.readFileSync(path.join("src", assetPath), "utf8")
+    fs.readFileSync(path.join("src", assetPath), "utf8"),
   );
 
   // Collection: notes sorted reverse-chronologically by date
   eleventyConfig.addCollection("notes", (collectionApi) => {
-    return collectionApi
-      .getFilteredByGlob("src/notes/*.md")
-      .sort((a, b) => b.date - a.date);
+    return collectionApi.getFilteredByGlob("src/notes/*.md").sort((a, b) => b.date - a.date);
   });
 
   // Date formatting filters (UTC so dates don't shift by timezone)
@@ -143,7 +138,10 @@ export default async function (eleventyConfig) {
 
   // Reading time estimate: ~230 wpm, typical adult silent reading of non-fiction
   eleventyConfig.addFilter("readingTime", (html) => {
-    const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    const words = html
+      .replace(/<[^>]+>/g, " ")
+      .split(/\s+/)
+      .filter(Boolean).length;
     return `${Math.max(1, Math.ceil(words / 230))} min`;
   });
 
