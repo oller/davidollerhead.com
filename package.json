@@ -16,5 +16,8 @@
     "@shikijs/markdown-it": "^4.6.0",
     "html-minifier": "^5.5.3",
     "markdown-it-link-attributes": "^4.0.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
