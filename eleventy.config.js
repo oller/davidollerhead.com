@@ -67,17 +67,15 @@ export default async function (eleventyConfig) {
     }
   });
 
-  // Minify HTML output in production builds
+  // Minify HTML, inline CSS (Lightning CSS), inline JS (Terser), JSON scripts, and SVGs in production builds
   if (process.env.ELEVENTY_RUN_MODE === "build") {
-    const { minify: minifyHtml } = await import("html-minifier-terser");
-    eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
-      if (outputPath?.endsWith(".html")) {
+    const { minify: minifyHtml } = await import("html-minifier");
+    eleventyConfig.addTransform("htmlmin", async function (content) {
+      if (this.page.outputPath?.endsWith(".html")) {
         return minifyHtml(content, {
-          useShortDoctype: true,
-          removeComments: true,
-          collapseWhitespace: true,
-          minifyCSS: true,
-          minifyJS: true,
+          preset: "comprehensive",
+          removeOptionalTags: false,
+          minifyURLs: false,
         });
       }
       return content;
@@ -113,14 +111,17 @@ export default async function (eleventyConfig) {
     });
   });
 
-  // Passthrough copy root static files and assets
+  // Passthrough copy root static files; CSS and JS are inlined into HTML
   eleventyConfig.addPassthroughCopy({
     "CNAME": "CNAME",
     ".nojekyll": ".nojekyll",
     "src/favicon.svg": "favicon.svg",
   });
-  eleventyConfig.addPassthroughCopy("src/css");
-  eleventyConfig.addPassthroughCopy("src/js");
+  eleventyConfig.addWatchTarget("src/css");
+  eleventyConfig.addWatchTarget("src/js");
+  eleventyConfig.addFilter("inlineAsset", (assetPath) =>
+    fs.readFileSync(path.join("src", assetPath), "utf8")
+  );
 
   // Collection: notes sorted reverse-chronologically by date
   eleventyConfig.addCollection("notes", (collectionApi) => {

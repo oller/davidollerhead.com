@@ -15,20 +15,11 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="/css/site.css" />
-  {% if isHome -%}
-  <link rel="stylesheet" href="/css/home.css" />
-  {% endif -%}
-  {% if extraCss -%}
-  <link rel="stylesheet" href="{{ extraCss }}" />
-  {% endif -%}
-  <script src="/js/theme.js" defer></script>
-  {% if isHome -%}
-  <script src="/js/console.js" defer></script>
-  {% endif -%}
-  {% if extraJs -%}
-  <script src="{{ extraJs }}" defer></script>
-  {% endif -%}
+  <style>
+{{ "/css/site.css" | inlineAsset | safe }}
+{% if isHome -%}{{ "/css/home.css" | inlineAsset | safe }}{% endif -%}
+{% if extraCss -%}{{ extraCss | inlineAsset | safe }}{% endif -%}
+  </style>
   <script src="https://www.vexo.co/analytics.js" defer></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="description" content="{{ metaDescription }}" />
@@ -118,6 +109,13 @@
         </div>
       </div>
     </footer>
+    <script>{{ "/js/theme.js" | inlineAsset | safe }}</script>
+    {% if isHome -%}
+    <script>{{ "/js/console.js" | inlineAsset | safe }}</script>
+    {% endif -%}
+    {% if extraJs -%}
+    <script>{{ extraJs | inlineAsset | safe }}</script>
+    {% endif -%}
     <script type="speculationrules">
       {
         "prerender": [
