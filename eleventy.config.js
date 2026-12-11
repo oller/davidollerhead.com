@@ -67,19 +67,16 @@ export default async function (eleventyConfig) {
     }
   });
 
-  // Minify HTML, inline CSS (Lightning CSS), and inline JS in production builds
+  // Minify HTML, inline CSS (Lightning CSS), inline JS (Terser), JSON scripts, and SVGs in production builds
   if (process.env.ELEVENTY_RUN_MODE === "build") {
-    const { default: minifyHtml } = await import("@minify-html/node");
-    eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
-      if (outputPath?.endsWith(".html")) {
-        return minifyHtml
-          .minify(Buffer.from(content), {
-            keep_closing_tags: true,
-            keep_html_and_head_opening_tags: true,
-            minify_css: true,
-            minify_js: true,
-          })
-          .toString("utf8");
+    const { minify: minifyHtml } = await import("html-minifier");
+    eleventyConfig.addTransform("htmlmin", async function (content) {
+      if (this.page.outputPath?.endsWith(".html")) {
+        return minifyHtml(content, {
+          preset: "comprehensive",
+          removeOptionalTags: false,
+          minifyURLs: false,
+        });
       }
       return content;
     });
