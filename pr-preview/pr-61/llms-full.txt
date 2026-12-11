@@ -59,7 +59,7 @@ I recently came across a great line, something along the lines of:
 
 > Writing software used to create two things: the actual software and a smarter engineer.
 
-All the while we thought we were changing the code, it was also changing us ![mind blown](https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043).
+The act of improving the code, was improving us ![mind blown](https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043).
 
 Which draws me to the topic of this post. When managing a team of <abbr title="Individual Contributor">IC</abbr> engineers, I often think about and empathise with how quickly their day-to-day has changed.
 
@@ -73,7 +73,7 @@ The challenge is knowing where to draw that line. Every time you standardise a w
 
 The best balance I've found so far is to be picky about what earns a place in the repo. Co-locate the things that protect the codebase and have genuine buy-in from the team, and leave the rest alone. Some of my teams have introduced biweekly knowledge-sharing sessions where people simply discuss their latest AI experiments, workflows, and ways of working. These have been really fruitful: they give engineers an outlet to share what they've been tinkering with, let good ideas spread naturally, and make it easy to pull patterns into the shared toolkit once the team agrees they're worth keeping, rather than imposing them from the top down.
 
-After all, if agents are writing the software now, we in positions of leadership still have a duty to ensure the output of this process is smarter engineers.
+After all, if agents are writing the software now, we in positions of leadership still have a duty to ensure an output of this process remains smarter engineers.
 
 ---
 
