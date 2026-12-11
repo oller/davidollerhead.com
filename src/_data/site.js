@@ -1,5 +1,5 @@
 const author = "David Ollerhead";
-const role = "Front End focused Technical Lead and Engineering Manager";
+const role = "Front End Technical Lead and Engineering Manager";
 
 export default {
   title: author,
