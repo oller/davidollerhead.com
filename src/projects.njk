@@ -29,7 +29,7 @@ extraCss: /css/projects.css
   <footer class="project-links">
     {%- for link in projects.featured.links %}
     {%- if link.primary %}
-    <a class="project-cta" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }} <span aria-hidden="true">&#8599;</span></a>
+    <a class="project-cta" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
     {%- else %}
     <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}<span class="sr-only"> ({{ projects.featured.name }})</span></a>
     {%- endif %}
