@@ -42,6 +42,7 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="/now/"{% if page.url == "/now/" %} aria-current="page"{% endif %}>Now</a>
         <a href="/notes/"{% if page.url == "/notes/" %} aria-current="page"{% elif page.url and page.url.startsWith("/notes/") %} data-active{% endif %}>Notes</a>
+        <a href="/projects/"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
       </nav>
       <button type="button" class="theme-toggle" id="theme-toggle">
         <span class="sr-only if-light">Switch to dark theme</span>

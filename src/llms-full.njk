@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 # {{ site.title }}
 
-> {{ site.role }} at JPMorganChase. Personal site with a /now page and technical notes on front-end engineering, architecture, and agentic workflows.
+> {{ site.role }} at JPMorganChase. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
 
 - Website: {{ site.url }}/
 - GitHub: https://github.com/oller
@@ -23,7 +23,38 @@ Last updated: {{ item.data.updated | isoDate }}
 {{ item.rawInput | rawMarkdown | safe }}
   {%- endif %}
 {%- endfor %}
-{%- for note in collections.notes %}
+
+---
+
+## Projects
+
+URL: {{ site.url }}/projects/
+
+### {{ projects.featured.name }}
+
+{{ projects.featured.description | safe }}
+{% for link in projects.featured.links %}
+- {{ link.label }}: {{ link.url }}
+{%- endfor %}
+
+### Packages
+{% for item in projects.packages %}
+#### {{ item.name }}
+
+{{ item.description | safe }}
+{% for link in item.links %}
+- {{ link.label }}: {{ link.url }}
+{%- endfor %}
+{% endfor %}
+### Slidev themes
+{% for item in projects.slidevThemes %}
+#### {{ item.name }}
+
+{{ item.description | safe }}
+{% for link in item.links %}
+- {{ link.label }}: {{ link.url }}
+{%- endfor %}
+{% endfor %}{%- for note in collections.notes %}
 
 ---
 

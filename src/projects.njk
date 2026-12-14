@@ -1,0 +1,56 @@
+---
+layout: base.njk
+title: Projects
+description: Side projects and open-source packages by David Ollerhead, including VimGym, vimsplain, and Slidev themes.
+extraCss: /css/projects.css
+---
+{% macro projectItem(item) -%}
+<article class="project-item">
+  <h3>{{ item.name }}</h3>
+  <p class="project-description">{{ item.description }}</p>
+  <footer class="project-links">
+    {%- for link in item.links %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}<span class="sr-only"> ({{ item.name }})</span></a>
+    {%- endfor %}
+  </footer>
+</article>
+{%- endmacro %}
+
+<header class="article-header">
+  <h1>Projects</h1>
+</header>
+
+<article class="project-featured">
+  <hgroup>
+    <h2>{{ projects.featured.name }}</h2>
+    <p class="project-tagline">{{ projects.featured.tagline }}</p>
+  </hgroup>
+  <p class="project-description">{{ projects.featured.description }}</p>
+  <footer class="project-links">
+    {%- for link in projects.featured.links %}
+    {%- if link.primary %}
+    <a class="project-cta" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }} <span aria-hidden="true">&#8599;</span></a>
+    {%- else %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}<span class="sr-only"> ({{ projects.featured.name }})</span></a>
+    {%- endif %}
+    {%- endfor %}
+  </footer>
+</article>
+
+<section class="project-section" aria-labelledby="packages-heading">
+  <h2 id="packages-heading">Packages</h2>
+  <ul class="projects-list">
+    {%- for item in projects.packages %}
+    <li>{{ projectItem(item) }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="project-section" aria-labelledby="slidev-heading">
+  <h2 id="slidev-heading">Slidev themes</h2>
+  <ul class="projects-list">
+    {%- for item in projects.slidevThemes %}
+    <li>{{ projectItem(item) }}</li>
+    {%- endfor %}
+  </ul>
+</section>
