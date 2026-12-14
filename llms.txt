@@ -1,6 +1,6 @@
 # David Ollerhead
 
-> Front End Technical Lead and Engineering Manager at JPMorganChase. Personal site with a /now page and technical notes on front-end engineering, architecture, and agentic workflows.
+> Front End Technical Lead and Engineering Manager at JPMorganChase. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
 
 - Website: https://davidollerhead.com/
 - GitHub: https://github.com/oller
@@ -10,7 +10,15 @@
 
 - [Home](https://davidollerhead.com/): Landing page.
 - [Now](https://davidollerhead.com/now/): What David Ollerhead is focused on right now.
+- [Projects](https://davidollerhead.com/projects/): Side projects and open-source packages, including VimGym, vimsplain, and Slidev themes.
 - [Notes](https://davidollerhead.com/notes/): Index of notes and essays.
+
+## Projects
+
+- [VimGym](https://vim-gym.netlify.app/): Practice and hone your Vim motions across 33 interactive levels, with crowd-sourced scoring, percentile rankings, and a live plain-English motion log powered by vimsplain.
+- [vimsplain](https://www.npmjs.com/package/vimsplain): TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering VimGym's motion log.
+- [slidev-theme-tokyo-night-storm](https://www.npmjs.com/package/slidev-theme-tokyo-night-storm): A dark-only Slidev presentation theme inspired by Tokyo Night Storm.
+- [slidev-theme-nord](https://www.npmjs.com/package/slidev-theme-nord): A Nord-inspired Slidev presentation theme supporting both dark and light colour schemes.
 
 ## Notes
 
@@ -20,6 +28,6 @@
 
 ## Optional
 
-- [Full site content (llms-full.txt)](https://davidollerhead.com/llms-full.txt): Complete Markdown text of /now and all published notes in a single file.
+- [Full site content (llms-full.txt)](https://davidollerhead.com/llms-full.txt): Complete Markdown text of /now, /projects, and all published notes in a single file.
 - [Atom feed](https://davidollerhead.com/feed.xml): Syndication feed of published notes.
 - [JSON feed](https://davidollerhead.com/feed.json): JSON syndication feed of published notes.

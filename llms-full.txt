@@ -1,6 +1,6 @@
 # David Ollerhead
 
-> Front End Technical Lead and Engineering Manager at JPMorganChase. Personal site with a /now page and technical notes on front-end engineering, architecture, and agentic workflows.
+> Front End Technical Lead and Engineering Manager at JPMorganChase. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
 
 - Website: https://davidollerhead.com/
 - GitHub: https://github.com/oller
@@ -38,6 +38,45 @@ I'm still experimenting with [VimGym](https://vim-gym.netlify.app/) as I endeavo
 I've been using Grokbot to offload mundane tasks (home insurance quotes, energy renewals) and claw some time back. Having an always-on Grok virtual machine opens up some interesting automation opportunities.
 
 Finally, building out this site with [Eleventy](https://www.11ty.dev/), working to ensure a perfect Lighthouse score 💯. Keeping AI usage minimal along the way has been a welcome chance to hone my Vim motions.
+
+---
+
+## Projects
+
+URL: https://davidollerhead.com/projects/
+
+### VimGym
+
+Practice and hone your Vim motions across 33 interactive levels, with crowd-sourced scoring, percentile rankings, and a live plain-English motion log powered by vimsplain.
+
+- Try VimGym: https://vim-gym.netlify.app/
+- GitHub: https://github.com/oller/vimgym
+
+### Packages
+
+#### vimsplain
+
+TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering VimGym's motion log.
+
+- npm: https://www.npmjs.com/package/vimsplain
+- GitHub: https://github.com/oller/vimgym/tree/main/packages/vimsplain
+
+### Slidev themes
+
+#### slidev-theme-tokyo-night-storm
+
+A dark-only Slidev presentation theme inspired by Tokyo Night Storm.
+
+- npm: https://www.npmjs.com/package/slidev-theme-tokyo-night-storm
+- GitHub: https://github.com/oller/slidev-theme-tokyo-night-storm
+
+#### slidev-theme-nord
+
+A Nord-inspired Slidev presentation theme supporting both dark and light colour schemes.
+
+- npm: https://www.npmjs.com/package/slidev-theme-nord
+- GitHub: https://github.com/oller/slidev-theme-nord
+
 
 ---
 
