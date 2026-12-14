@@ -75,6 +75,16 @@
     </main>
 
     <footer class="site-footer">
+      <canvas class="footer-snow" id="footer-snow" aria-hidden="true"></canvas>
+      <button type="button" class="snow-toggle" id="snow-toggle" aria-label="Pause snow" data-paused="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="icon-pause">
+            <line x1="9" y1="5" x2="9" y2="19" />
+            <line x1="15" y1="5" x2="15" y2="19" />
+          </g>
+          <polygon class="icon-play" points="7 5 19 12 7 19 7 5" />
+        </svg>
+      </button>
       <div class="footer-inner">
         <div>
           {{ site.author }} is a {{ site.role }}.
@@ -109,6 +119,7 @@
       </div>
     </footer>
     <script>{{ "/js/theme.js" | inlineAsset | safe }}</script>
+    <script>{{ "/js/snow.js" | inlineAsset | safe }}</script>
     {% if isHome -%}
     <script>{{ "/js/console.js" | inlineAsset | safe }}</script>
     {% endif -%}
