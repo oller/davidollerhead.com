@@ -8,7 +8,7 @@ isNote: true
       <a href="/notes/" class="back-link">&larr; Notes</a>
       <span><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time> &middot; {{ content | readingTime }} read</span>
     </p>
-    <h1>{{ title }}</h1>
+    <h1 class="note-heading" style="--vt-note: note-title-{{ page.fileSlug }}">{{ title }}</h1>
   </header>
   {{ content | safe }}
 </article>
