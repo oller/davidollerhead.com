@@ -10,9 +10,8 @@
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (!footer) return;
 
-  const H = 156;
+  const H = 184;
   const GROUND_Y = 148;
-  const IDLE_INTERVAL_MS = 70;
   const PUFF_THROTTLE_MS = 80;
 
   const DARK_PALETTE = {
@@ -88,7 +87,6 @@
   let visible = true;
   let paused = false;
   let rafId = 0;
-  let timerId = 0;
   let lastTime = 0;
   let lastPuffAt = 0;
   let dprCleanup = null;
@@ -247,6 +245,18 @@
                 }
               }
             }
+            if (rand() < 0.28) {
+              puffs.push({
+                x: f.x,
+                y: surfaceY - 0.5,
+                vx: (rand() - 0.5) * 36,
+                vy: -(8 + rand() * 12),
+                life: 0,
+                max: 0.7 + rand() * 0.55,
+                r: f.r * 0.85,
+                alphaScale: 0.76,
+              });
+            }
             resetFlake(f, true);
             continue;
           }
@@ -267,25 +277,6 @@
           ctx.fill();
         }
       }
-
-      if (puffs.length > 0) {
-        ctx.fillStyle = `rgb(${palette.puffRgb})`;
-        for (let i = puffs.length - 1; i >= 0; i--) {
-          const p = puffs[i];
-          p.life += dt;
-          if (p.life >= p.max) {
-            puffs.splice(i, 1);
-            continue;
-          }
-          p.vy += 75 * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          ctx.globalAlpha = clamp01(palette.puffAlpha * (1 - p.life / p.max));
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
     }
 
     ctx.globalAlpha = 1;
@@ -297,6 +288,36 @@
       ctx.lineWidth = 0.75;
       ctx.stroke(path);
     }
+
+    if (puffs.length > 0) {
+      ctx.fillStyle = `rgb(${palette.puffRgb})`;
+      const puffFadeRange = H - 4 - GROUND_Y;
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const p = puffs[i];
+        if (dt > 0) {
+          p.life += dt;
+          if (p.life >= p.max) {
+            puffs.splice(i, 1);
+            continue;
+          }
+          p.vy += 75 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+        }
+        if (p.y >= H - 4) {
+          puffs.splice(i, 1);
+          continue;
+        }
+        const yFade = p.y > GROUND_Y ? clamp01(1 - (p.y - GROUND_Y) / puffFadeRange) : 1;
+        const alpha = palette.puffAlpha * p.alphaScale * (1 - p.life / p.max) * yFade;
+        if (alpha > 0.01) {
+          ctx.globalAlpha = clamp01(alpha);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
   };
 
   const stopLoop = () => {
@@ -304,27 +325,14 @@
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
-    if (timerId) {
-      clearTimeout(timerId);
-      timerId = 0;
-    }
     lastTime = 0;
   };
 
   const canAnimate = () => !paused && visible && !document.hidden;
 
   const scheduleNext = () => {
-    if (!canAnimate() || rafId || timerId) return;
-    if (puffs.length > 0) {
-      rafId = requestAnimationFrame(tick);
-    } else {
-      timerId = setTimeout(() => {
-        timerId = 0;
-        if (canAnimate() && !rafId) {
-          rafId = requestAnimationFrame(tick);
-        }
-      }, IDLE_INTERVAL_MS);
-    }
+    if (!canAnimate() || rafId) return;
+    rafId = requestAnimationFrame(tick);
   };
 
   const tick = (now) => {
@@ -344,11 +352,6 @@
   };
 
   const startLoop = () => {
-    if (!canAnimate()) return;
-    if (puffs.length > 0 && timerId) {
-      clearTimeout(timerId);
-      timerId = 0;
-    }
     scheduleNext();
   };
 
@@ -409,6 +412,7 @@
         life: 0,
         max: 0.6 + Math.random() * 0.6,
         r: 0.7 + Math.random() * 0.9,
+        alphaScale: 1,
       });
     }
     startLoop();

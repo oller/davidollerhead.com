@@ -553,12 +553,12 @@ pre.shiki {
   inset-inline: 0;
   top: -148px;
   width: 100%;
-  height: 156px;
+  height: 184px;
   display: block;
   pointer-events: none;
   z-index: 1;
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 156px;
+  contain-intrinsic-size: auto none auto 184px;
 }
 
 .snow-toggle {
