@@ -24,7 +24,7 @@ description: Notes and essays by David Ollerhead.
   <li>
     <a href="{{ note.url }}">
       <time datetime="{{ note.date | isoDate }}">{{ note.date | readableDate }}</time>
-      <span class="note-title">{{ note.data.title }}</span>
+      <span class="note-title" style="--vt-note: note-title-{{ note.fileSlug }}">{{ note.data.title }}</span>
     </a>
   </li>
   {%- endfor %}

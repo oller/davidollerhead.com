@@ -20,6 +20,7 @@
 {% if isHome -%}{{ "/css/home.css" | inlineAsset | safe }}{% endif -%}
 {% if extraCss -%}{{ extraCss | inlineAsset | safe }}{% endif -%}
   </style>
+  <link rel="expect" href="#main-content" blocking="render" />
   <script src="https://www.vexo.co/analytics.js" defer></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="description" content="{{ metaDescription }}" />
@@ -70,7 +71,7 @@
       </button>
     </header>
 
-    <main>
+    <main id="main-content">
       {{ content | safe }}
     </main>
 
