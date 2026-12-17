@@ -80,9 +80,9 @@ A Nord-inspired Slidev presentation theme supporting both dark and light colour 
 
 ---
 
-## The line between developer autonomy and another markdown file
+## Developer autonomy vs another markdown file
 
-URL: https://davidollerhead.com/notes/the-line-between-developer-autonomy-and-skills/
+URL: https://davidollerhead.com/notes/developer-autonomy-vs-skills/
 Published: 2026-12-10
 Summary: How to tread the line between developer autonomy and shared agent skills in a world where agents can write code for you.
 
