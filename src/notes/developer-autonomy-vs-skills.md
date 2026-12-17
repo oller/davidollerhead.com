@@ -1,5 +1,5 @@
 ---
-title: The line between developer autonomy and another markdown file
+title: Developer autonomy vs another markdown file
 date: 2026-12-10
 description: How to tread the line between developer autonomy and shared agent skills in a world where agents can write code for you.
 ---
