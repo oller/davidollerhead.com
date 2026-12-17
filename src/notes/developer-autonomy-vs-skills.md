@@ -20,7 +20,7 @@ The act of improving the code, was improving us <img src="https://emojis.slackmo
 
 Which draws me to the topic of this post. When managing a team of <abbr title="Individual Contributor">IC</abbr> engineers, I often think about and empathise with how quickly their day-to-day has changed.
 
-The game has shifted from writing elegant code to orchestration, context management, skills, prompt engineering, and working at a higher level of abstraction. Additionally, the velocity of work now can leave the gatekeepers who care about quality inundated with reviewing sloppy PRs.
+The game has shifted from writing elegant code to orchestration, context management, skills, prompt engineering, and working at a higher level of abstraction. Additionally, the velocity of work now can leave the gatekeepers who care about quality inundated with reviewing PRs.
 
 As an engineering manager, this puts you in a tricky spot. You can see how much autonomy ICs have lost in a very short space of time, and you want to protect whatever room is left for them to experiment, express themselves, and scratch that engineering itch. These days, that itch gets scratched in the agentic engineering layer: tinkering with custom workflows, testing out new tooling, and figuring out how to get the best out of their agents. Giving people the space to play there matters, because it is where a lot of the sense of craft and ownership has moved.
 
