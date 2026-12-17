@@ -98,7 +98,7 @@ I recently came across a great line, something along the lines of:
 
 > Writing software used to create two things: the actual software and a smarter engineer.
 
-The act of improving the code, was improving us ![mind blown](https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043).
+The act of improving the code, was improving us <img src="https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043" alt="mind blown" width="21" height="21">.
 
 Which draws me to the topic of this post. When managing a team of <abbr title="Individual Contributor">IC</abbr> engineers, I often think about and empathise with how quickly their day-to-day has changed.
 
