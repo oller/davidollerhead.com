@@ -18,7 +18,11 @@
       } catch {}
     };
 
-    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      !document.startViewTransition ||
+      !CSS.supports("selector(:active-view-transition-type(a))") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return apply();
     }
 
@@ -29,18 +33,12 @@
     const start = Math.max(r.width, r.height) / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-    const root = document.documentElement;
-    root.dataset.vtActive = "theme";
-
-    const transition = document.startViewTransition(apply);
+    const transition = document.startViewTransition({ update: apply, types: ["theme"] });
     transition.ready.then(() => {
-      root.animate(
+      document.documentElement.animate(
         { clipPath: [`circle(${start}px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
         { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
       );
     }).catch(() => {});
-    transition.finished.finally(() => {
-      delete root.dataset.vtActive;
-    });
   });
 })();

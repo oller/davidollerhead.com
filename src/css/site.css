@@ -239,7 +239,7 @@ main {
   transition: color 150ms;
 }
 
-html[data-vt-active="theme"] .theme-toggle {
+html:active-view-transition-type(theme) .theme-toggle {
   view-transition-name: theme-toggle;
 }
 
@@ -301,8 +301,8 @@ html[data-vt-active="theme"] .theme-toggle {
 }
 
 /* Page wipe: disable the default cross-fade during theme toggle (the circle is animated in JS) */
-html[data-vt-active="theme"]::view-transition-old(root),
-html[data-vt-active="theme"]::view-transition-new(root) {
+html:active-view-transition-type(theme)::view-transition-old(root),
+html:active-view-transition-type(theme)::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
@@ -313,7 +313,7 @@ html[data-vt-active="theme"]::view-transition-new(root) {
     navigation: auto;
   }
 
-  html:not([data-vt-active="theme"]) :is(.note-title, .note-heading) {
+  html:not(:active-view-transition-type(theme)) :is(.note-title, .note-heading) {
     view-transition-name: var(--vt-note);
     width: fit-content;
   }

@@ -144,16 +144,14 @@
 
   let idx = 0;
 
-  const go = (next) => {
-    if (next < 0 || next >= STEPS.length || next === idx) return;
-    idx = next;
-    const s = STEPS[idx];
+  const render = (stepIdx) => {
+    const s = STEPS[stepIdx];
 
-    counterEl.textContent = `${idx + 1} / ${STEPS.length}`;
+    counterEl.textContent = `${stepIdx + 1} / ${STEPS.length}`;
     segs.forEach((seg, i) => {
-      seg.toggleAttribute("aria-current", i === idx);
-      if (i === idx) seg.setAttribute("aria-current", "step");
-      seg.toggleAttribute("data-passed", i < idx);
+      seg.toggleAttribute("aria-current", i === stepIdx);
+      if (i === stepIdx) seg.setAttribute("aria-current", "step");
+      seg.toggleAttribute("data-passed", i < stepIdx);
     });
 
     narrativeEl.dataset.tone = s.tone;
@@ -172,9 +170,23 @@
     mutBar.style.width = `${s.mut.pct}%`;
     mutBar.className = `mstage-fill mstage-fill-${s.mut.tone}`;
 
-    prevBtn.setAttribute("aria-disabled", String(idx === 0));
+    prevBtn.setAttribute("aria-disabled", String(stepIdx === 0));
     nextBtn.textContent = s.nextLabel;
-    liveEl.textContent = `Step ${idx + 1} of ${STEPS.length}: ${s.headline}. ${s.copy}`;
+    liveEl.textContent = `Step ${stepIdx + 1} of ${STEPS.length}: ${s.headline}. ${s.copy}`;
+  };
+
+  const supportsScopedVt = "startViewTransition" in Element.prototype;
+
+  const go = (next) => {
+    if (next < 0 || next >= STEPS.length || next === idx) return;
+    idx = next;
+    const stepIdx = idx;
+
+    if (!supportsScopedVt || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return render(stepIdx);
+    }
+
+    stage.startViewTransition(() => render(stepIdx)).ready.catch(() => {});
   };
 
   prevBtn.addEventListener("click", () => {
