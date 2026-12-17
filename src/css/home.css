@@ -117,3 +117,14 @@
   box-shadow: var(--shadow-active);
   transform: scale(0.985);
 }
+
+@media (forced-colors: active) {
+  .initial input {
+    border: 2px solid ButtonText;
+  }
+
+  .initial input:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

@@ -1,15 +1,37 @@
-{% set schemaMeta = {
-  site: {
-    name: site.title,
-    description: site.description,
-    url: site.url
-  },
-  language: "en",
-  url: canonicalUrl,
-  title: metaTitle,
-  description: metaDescription,
-  image: {},
-  author: { name: site.author },
-  published: (page.date | isoDate) if isNote else none
+{%- set website = {
+  "@type": "WebSite",
+  "@id": site.url + "#website",
+  url: site.url,
+  name: site.title,
+  description: site.description,
+  inLanguage: "en"
 } -%}
-{% jsonLdScript schemaMeta, ("post" if isNote else "page") %}
+{%- set author = {
+  "@type": "Person",
+  name: site.author,
+  url: site.url + "/"
+} -%}
+{%- if isNote -%}
+  {%- set entity = {
+    "@type": "BlogPosting",
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    url: canonicalUrl,
+    isPartOf: { "@id": site.url + "#website" },
+    headline: metaTitle,
+    description: metaDescription,
+    inLanguage: "en",
+    author: author,
+    datePublished: page.date | isoDate
+  } -%}
+{%- else -%}
+  {%- set entity = {
+    "@type": "WebPage",
+    url: canonicalUrl,
+    isPartOf: { "@id": site.url + "#website" },
+    name: metaTitle,
+    description: metaDescription,
+    inLanguage: "en",
+    author: author
+  } -%}
+{%- endif -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [website, entity] } | dump | replace("</", "<\\/") | safe }}</script>
