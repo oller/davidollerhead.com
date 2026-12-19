@@ -47,7 +47,7 @@ URL: https://davidollerhead.com/projects/
 
 ### VimGym
 
-Practice and hone your Vim motions across 33 interactive levels, with crowd-sourced scoring, percentile rankings, and a live plain-English motion log powered by vimsplain.
+Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
 
 - Try VimGym: https://vim-gym.netlify.app/
 - GitHub: https://github.com/oller/vimgym
