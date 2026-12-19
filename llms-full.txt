@@ -61,8 +61,6 @@ TypeScript and JavaScript package that parses and explains Vim keystroke sequenc
 - npm: https://www.npmjs.com/package/vimsplain
 - GitHub: https://github.com/oller/vimgym/tree/main/packages/vimsplain
 
-### Slidev themes
-
 #### slidev-theme-tokyo-night-storm
 
 A dark-only Slidev presentation theme inspired by Tokyo Night Storm.
