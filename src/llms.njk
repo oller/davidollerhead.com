@@ -23,9 +23,6 @@ eleventyExcludeFromCollections: true
 {%- for item in projects.packages %}
 - [{{ item.name }}]({{ item.url }}): {{ item.description | safe }}
 {%- endfor %}
-{%- for item in projects.slidevThemes %}
-- [{{ item.name }}]({{ item.url }}): {{ item.description | safe }}
-{%- endfor %}
 {% if collections.notes.length %}
 ## Notes
 {% for note in collections.notes %}

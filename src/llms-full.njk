@@ -46,15 +46,8 @@ URL: {{ site.url }}/projects/
 - {{ link.label }}: {{ link.url }}
 {%- endfor %}
 {% endfor %}
-### Slidev themes
-{% for item in projects.slidevThemes %}
-#### {{ item.name }}
 
-{{ item.description | safe }}
-{% for link in item.links %}
-- {{ link.label }}: {{ link.url }}
-{%- endfor %}
-{% endfor %}{%- for note in collections.notes %}
+{%- for note in collections.notes %}
 
 ---
 

@@ -24,8 +24,6 @@ export default {
         },
       ],
     },
-  ],
-  slidevThemes: [
     {
       name: "slidev-theme-tokyo-night-storm",
       description:
