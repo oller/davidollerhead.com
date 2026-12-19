@@ -3,7 +3,7 @@ export default {
     name: "VimGym",
     tagline: "Interactive Vim training game",
     description:
-      "Practice and hone your Vim motions across 33 interactive levels, with crowd-sourced scoring, percentile rankings, and a live plain-English motion log powered by vimsplain.",
+      "Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.",
     url: "https://vim-gym.netlify.app/",
     links: [
       { label: "Try VimGym", url: "https://vim-gym.netlify.app/", primary: true },
