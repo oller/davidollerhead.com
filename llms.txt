@@ -10,13 +10,13 @@
 
 - [Home](https://davidollerhead.com/): Landing page.
 - [Now](https://davidollerhead.com/now/): What David Ollerhead is focused on right now.
-- [Projects](https://davidollerhead.com/projects/): Side projects and open-source packages, including VimGym, vimsplain, and Slidev themes.
+- [Projects](https://davidollerhead.com/projects/): Side projects and open-source packages, including vimgym, vimsplain, and Slidev themes.
 - [Notes](https://davidollerhead.com/notes/): Index of notes and essays.
 
 ## Projects
 
-- [VimGym](https://vim-gym.netlify.app/): Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
-- [vimsplain](https://www.npmjs.com/package/vimsplain): TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering VimGym's motion log.
+- [vimgym](https://vim-gym.netlify.app/): Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
+- [vimsplain](https://www.npmjs.com/package/vimsplain): TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering vimgym's motion log.
 - [slidev-theme-tokyo-night-storm](https://www.npmjs.com/package/slidev-theme-tokyo-night-storm): A dark-only Slidev presentation theme inspired by Tokyo Night Storm.
 - [slidev-theme-nord](https://www.npmjs.com/package/slidev-theme-nord): A Nord-inspired Slidev presentation theme supporting both dark and light colour schemes.
 

@@ -33,7 +33,7 @@ With twin toddlers and a cycle commute, convenience has pushed me down the audio
 
 ## Tinkering
 
-I'm still experimenting with [VimGym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
+I'm still experimenting with [vimgym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
 
 I've been using Grokbot to offload mundane tasks (home insurance quotes, energy renewals) and claw some time back. Having an always-on Grok virtual machine opens up some interesting automation opportunities.
 
@@ -45,18 +45,18 @@ Finally, building out this site with [Eleventy](https://www.11ty.dev/), working 
 
 URL: https://davidollerhead.com/projects/
 
-### VimGym
+### vimgym
 
 Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
 
-- Try VimGym: https://vim-gym.netlify.app/
+- Try vimgym: https://vim-gym.netlify.app/
 - GitHub: https://github.com/oller/vimgym
 
 ### Packages
 
 #### vimsplain
 
-TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering VimGym's motion log.
+TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering vimgym's motion log.
 
 - npm: https://www.npmjs.com/package/vimsplain
 - GitHub: https://github.com/oller/vimgym/tree/main/packages/vimsplain
