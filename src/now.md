@@ -25,7 +25,7 @@ With twin toddlers and a cycle commute, convenience has pushed me down the audio
 
 ## Tinkering
 
-I'm still experimenting with [VimGym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
+I'm still experimenting with [vimgym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
 
 I've been using Grokbot to offload mundane tasks (home insurance quotes, energy renewals) and claw some time back. Having an always-on Grok virtual machine opens up some interesting automation opportunities.
 
