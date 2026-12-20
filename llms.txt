@@ -1,6 +1,6 @@
 # David Ollerhead
 
-> Front End Technical Lead and Engineering Manager at JPMorganChase. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
+> Front End Technical Lead and Engineering Manager at JPMorgan Chase. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
 
 - Website: https://davidollerhead.com/
 - GitHub: https://github.com/oller
