@@ -23,7 +23,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -60,10 +60,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Sync profile README
-        run: node scripts/sync-profile.mjs profile/README.md
+        run: node scripts/sync-profile.ts profile/README.md
 
       - name: Commit and push if changed
         working-directory: profile
