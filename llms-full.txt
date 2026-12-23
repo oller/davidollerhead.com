@@ -23,7 +23,7 @@ Last updated: 2026-11-23
 
 I'm particularly interested in the cost-efficiency of AI usage. Frontier models at higher reasoning levels have a very measurable cost, they do not always represent value. I suspect many engineers overlook the efficiencies of good orchestration. Right now, I'm exploring ways to dynamically route and delegate tasks to the most cost-effective model using live benchmarks and real-time token pricing. Specifically in orgs or environments, where its not feasible to essentially delegate this to [OpenRouter](https://openrouter.ai/).
 
-Alongside that, I'm encouraging teams to bake [mutation testing](https://davidollerhead.com/notes/mutation-testing/) into the SDLC as a deterministic way to ensure AI-generated tests actually catch bugs, rather than agents baking in blind spots and inflating coverage.
+Alongside that, I'm encouraging teams to bake [mutation testing](https://davidollerhead.com/notes/mutation-testing/) into the <abbr title="Software Development Lifecycle">SDLC</abbr>as a deterministic way to ensure AI-generated tests actually catch bugs, rather than agents baking in blind spots and inflating coverage.
 
 ## Reading
 
