@@ -10,9 +10,9 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@shikijs/markdown-it": "^4.6.0",
-    "html-minifier": "^5.5.3",
+    "html-minifier": "^4.0.0",
     "markdown-it-link-attributes": "^4.0.1"
   },
   "overrides": {
