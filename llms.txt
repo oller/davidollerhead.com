@@ -15,7 +15,7 @@
 
 ## Projects
 
-- [vimgym](https://vim-gym.netlify.app/): Practice and hone your Vim motions across interactive levels, in how few keystrokes can you get from A to B? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
+- [vimgym](https://vim-gym.netlify.app/): Practice and hone your Vim motions across interactive levels, how succinctly and elegantly can you transform the text? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
 - [vimsplain](https://www.npmjs.com/package/vimsplain): TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering vimgym's motion log.
 - [slidev-theme-tokyo-night-storm](https://www.npmjs.com/package/slidev-theme-tokyo-night-storm): A dark-only Slidev presentation theme inspired by Tokyo Night Storm.
 - [slidev-theme-nord](https://www.npmjs.com/package/slidev-theme-nord): A Nord-inspired Slidev presentation theme supporting both dark and light colour schemes.
