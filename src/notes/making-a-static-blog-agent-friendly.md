@@ -1,12 +1,12 @@
 ---
 title: Making a static blog agent-friendly
 date: 2026-12-26
-description: How I tweaked this Eleventy site so AI agents can discover, read, and cite it without donating the writing to training runs.
+description: How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.
 draft: true
 templateEngineOverride: md
 ---
 
-When you publish a blog post now, a decent chunk of your readers are never going to open a browser.
+When you publish a blog post now, there's a good chance a decent chunk of your readers are never going to directly view it in a browser.
 
 Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration wall to fight through. While building out this site in [Eleventy](https://www.11ty.dev/), I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.
 
@@ -65,7 +65,7 @@ Sitemap: {{ site.url }}/sitemap.xml
 
 `eleventyExcludeFromCollections: true` keeps it out of site listings, and `{{ site.url }}` comes straight from `src/_data/site.js`.
 
-To be realistic about it, `robots.txt` is an honour system, not a lock. The reputable providers respect it and scrapers that ignore standards won't. Still, stating clearly what you allow (both by intent and by crawler) is a much better starting point than leaving it ambiguous.
+To be realistic about it, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it and scrapers that ignore standards won't. Still, stating clearly what you allow (both by intent and by crawler) is a much better starting point than leaving it ambiguous.
 
 ## Serving Markdown with `llms.txt`
 
