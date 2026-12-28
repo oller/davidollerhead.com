@@ -12,26 +12,32 @@ import {
 } from "../eleventy.config.js";
 
 describe("isExternalUrl", () => {
-  const origin = "https://davidollerhead.com";
+  const origin = "https://site.example";
 
   it("returns true for external http and https URLs", () => {
-    assert.equal(isExternalUrl("https://example.com/path", origin), true);
-    assert.equal(isExternalUrl("http://example.com", origin), true);
-    assert.equal(isExternalUrl("HTTPS://EXAMPLE.COM/page", origin), true);
+    assert.equal(isExternalUrl("https://other.example/path", origin), true);
+    assert.equal(isExternalUrl("http://other.example", origin), true);
+    assert.equal(isExternalUrl("HTTPS://OTHER.EXAMPLE/page", origin), true);
   });
 
   it("returns false for same-origin URLs and true for subdomains or protocol mismatches", () => {
-    assert.equal(isExternalUrl("https://davidollerhead.com/", origin), false);
-    assert.equal(isExternalUrl("https://davidollerhead.com/notes/foo/", origin), false);
-    assert.equal(isExternalUrl("https://sub.davidollerhead.com/", origin), true);
-    assert.equal(isExternalUrl("http://davidollerhead.com/", origin), true);
+    assert.equal(isExternalUrl("https://site.example/", origin), false);
+    assert.equal(isExternalUrl("https://site.example/notes/foo/", origin), false);
+    assert.equal(isExternalUrl("https://sub.site.example/", origin), true);
+    assert.equal(isExternalUrl("http://site.example/", origin), true);
+  });
+
+  it("defaults to the site origin matching CNAME", () => {
+    const cname = fs.readFileSync(new URL("../CNAME", import.meta.url), "utf8").trim();
+    assert.equal(isExternalUrl(`https://${cname}/notes/`), false);
+    assert.equal(isExternalUrl("https://other.example/"), true);
   });
 
   it("returns false for relative, hash, non-http, and malformed URLs", () => {
     assert.equal(isExternalUrl("/notes/", origin), false);
     assert.equal(isExternalUrl("notes/mutation-testing.md", origin), false);
     assert.equal(isExternalUrl("#section", origin), false);
-    assert.equal(isExternalUrl("mailto:hi@example.com", origin), false);
+    assert.equal(isExternalUrl("mailto:hi@other.example", origin), false);
     assert.equal(isExternalUrl("https://[invalid", origin), false);
   });
 });

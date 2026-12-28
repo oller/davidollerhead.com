@@ -3,16 +3,16 @@ import assert from "node:assert/strict";
 import eleventyComputed from "../src/_data/eleventyComputed.js";
 
 const site = {
-  title: "David Ollerhead",
-  description: "David Ollerhead - Front End Technical Lead",
-  url: "https://davidollerhead.com",
+  title: "Test Site",
+  description: "Default site description",
+  url: "https://site.example",
 };
 
 describe("eleventyComputed", () => {
   it("uses page title for non-home pages", () => {
     const data = { site, title: "Notes", isHome: false };
     assert.equal(eleventyComputed.metaTitle(data), "Notes");
-    assert.equal(eleventyComputed.documentTitle(data), "Notes - David Ollerhead");
+    assert.equal(eleventyComputed.documentTitle(data), "Notes - Test Site");
   });
 
   it("falls back to site.title on the home page even when title is set", () => {
@@ -39,7 +39,7 @@ describe("eleventyComputed", () => {
   it("builds canonicalUrl from site.url and page.url, or returns undefined", () => {
     assert.equal(
       eleventyComputed.canonicalUrl({ site, page: { url: "/notes/foo/" } }),
-      "https://davidollerhead.com/notes/foo/",
+      "https://site.example/notes/foo/",
     );
     assert.equal(eleventyComputed.canonicalUrl({ site, page: {} }), undefined);
     assert.equal(eleventyComputed.canonicalUrl({ site }), undefined);

@@ -23,7 +23,7 @@ describe("replaceBlock", () => {
 });
 
 describe("extractWorkBullets", () => {
-  const siteUrl = "https://davidollerhead.com";
+  const siteUrl = "https://site.example";
 
   it("extracts bullets under ## Work until the next heading and resolves relative links", () => {
     const nowMd = [
@@ -36,7 +36,7 @@ describe("extractWorkBullets", () => {
       "- Relative md: [Mutation](notes/mutation-testing.md)  ",
       "- Dot-slash: [Projects](./projects/)",
       "- Root-relative: [Notes](/notes/)",
-      "- Unchanged: [Web](https://example.com) [Mail](mailto:a@b.com) [Jump](#top)",
+      "- Unchanged: [Web](https://other.example) [Mail](mailto:a@b.example) [Jump](#top)",
       "",
       "Paragraph inside Work is ignored.",
       "",
@@ -49,10 +49,10 @@ describe("extractWorkBullets", () => {
     assert.equal(
       result,
       [
-        "- Relative md: [Mutation](https://davidollerhead.com/notes/mutation-testing/)",
-        "- Dot-slash: [Projects](https://davidollerhead.com/projects/)",
-        "- Root-relative: [Notes](https://davidollerhead.com/notes/)",
-        "- Unchanged: [Web](https://example.com) [Mail](mailto:a@b.com) [Jump](#top)",
+        "- Relative md: [Mutation](https://site.example/notes/mutation-testing/)",
+        "- Dot-slash: [Projects](https://site.example/projects/)",
+        "- Root-relative: [Notes](https://site.example/notes/)",
+        "- Unchanged: [Web](https://other.example) [Mail](mailto:a@b.example) [Jump](#top)",
       ].join("\n"),
     );
   });
