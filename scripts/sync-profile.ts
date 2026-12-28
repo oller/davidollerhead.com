@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import site from "../src/_data/site.js";
 import projects from "../src/_data/projects.js";
 
@@ -34,7 +35,7 @@ type ProjectsData = {
 const siteData: SiteData = site;
 const projectsData: ProjectsData = projects;
 
-function replaceBlock(
+export function replaceBlock(
   content: string,
   name: BlockName,
   body: string,
@@ -49,7 +50,7 @@ function replaceBlock(
   return content.replace(pattern, `${start}\n${body.trim()}\n${end}`);
 }
 
-function extractWorkBullets(nowMarkdown: string, siteUrl: string): string {
+export function extractWorkBullets(nowMarkdown: string, siteUrl: string): string {
   const lines = nowMarkdown.replace(/\r\n/g, "\n").split("\n");
   const startIndex = lines.findIndex((line) => line.trim() === "## Work");
   if (startIndex === -1) {
@@ -81,11 +82,11 @@ function extractWorkBullets(nowMarkdown: string, siteUrl: string): string {
     .join("\n");
 }
 
-function escapeCell(text: string): string {
+export function escapeCell(text: string): string {
   return text.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim();
 }
 
-function renderProjectsTable(items: readonly Project[]): string {
+export function renderProjectsTable(items: readonly Project[]): string {
   const rows = items.map((item) => {
     const desc = escapeCell(item.description);
     const links = item.links.map((link) => `[${link.label}](${link.url})`).join(" · ");
@@ -116,10 +117,12 @@ async function syncProfile(readmePath: string): Promise<void> {
   await writeFile(resolvedReadmePath, readme.replace(/\n/g, eol), "utf8");
 }
 
-const readmePath: string | undefined = process.argv[2];
-if (!readmePath) {
-  console.error("Usage: node scripts/sync-profile.ts <path-to-profile-README.md>");
-  process.exit(1);
-} else {
-  await syncProfile(readmePath);
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const readmePath: string | undefined = process.argv[2];
+  if (!readmePath) {
+    console.error("Usage: node scripts/sync-profile.ts <path-to-profile-README.md>");
+    process.exit(1);
+  } else {
+    await syncProfile(readmePath);
+  }
 }

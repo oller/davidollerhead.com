@@ -6,7 +6,8 @@
   "description": "Personal website of David Ollerhead",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "test": "node --test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
