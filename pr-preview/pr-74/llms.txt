@@ -22,6 +22,7 @@
 
 ## Notes
 
+- [Making a static blog agent-friendly](https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/): How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.
 - [Developer autonomy vs another markdown file](https://davidollerhead.com/notes/developer-autonomy-vs-skills/): How to tread the line between developer autonomy and shared agent skills in a world where agents can write code for you.
 - [The cross-platform component library tax](https://davidollerhead.com/notes/cross-platform-component-libraries/): Every cross-platform component library moves the tax somewhere. The real choice is which layer to share.
 - [Mutation testing in the agentic age](https://davidollerhead.com/notes/mutation-testing/): Why deterministic mutation testing belongs in the standard verification loop for agent-driven work.
