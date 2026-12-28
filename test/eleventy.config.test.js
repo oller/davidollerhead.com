@@ -117,12 +117,14 @@ describe("rawMarkdown", () => {
     assert.equal(output, "Before\n\nAfter");
   });
 
-  it("rewrites relative .md links to canonical URLs while preserving other links", () => {
+  it("rewrites relative .md and root-relative links to canonical URLs while preserving other links", () => {
     const input = [
       "[Rel](notes/mutation-testing.md)",
+      "[Root](/notes/mutation-testing/)",
+      "[Home](/)",
+      "[Proto](//cdn.example.com/asset.js)",
       "[Ext](https://other.dev/doc.md)",
       "[Http](http://other.dev/doc.md)",
-      "[Root](/notes/already-root.md)",
       "[Hash](#heading)",
       "[NonMd](notes/diagram.svg)",
     ].join("\n");
@@ -131,9 +133,11 @@ describe("rawMarkdown", () => {
       output,
       [
         "[Rel](https://example.com/notes/mutation-testing/)",
+        "[Root](https://example.com/notes/mutation-testing/)",
+        "[Home](https://example.com/)",
+        "[Proto](//cdn.example.com/asset.js)",
         "[Ext](https://other.dev/doc.md)",
         "[Http](http://other.dev/doc.md)",
-        "[Root](/notes/already-root.md)",
         "[Hash](#heading)",
         "[NonMd](notes/diagram.svg)",
       ].join("\n"),

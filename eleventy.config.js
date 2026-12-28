@@ -64,7 +64,7 @@ export function isoDate(dateObj) {
 // What it does:
 // 1. Replaces {% include "..." %} tags (e.g. interactive partials) with a plain-text
 //    blockquote extracted from the partial's <noscript> fallback.
-// 2. Rewrites relative .md links to full canonical URLs so they resolve from /llms-full.txt.
+// 2. Rewrites relative .md and root-relative links to full canonical URLs so they resolve from /llms-full.txt.
 // 3. Collapses excess blank lines left behind by removed includes.
 export function rawMarkdown(
   rawInput = "",
@@ -85,6 +85,7 @@ export function rawMarkdown(
     return text ? `> Interactive walkthrough summary: ${text}` : "";
   });
   md = md.replace(/\]\((?!https?:\/\/|\/|#)([^)]+?)\.md\)/g, `](${siteUrl}/$1/)`);
+  md = md.replace(/\]\(\/(?!\/)([^)]*)\)/g, `](${siteUrl}/$1)`);
   return md.replace(/\n{3,}/g, "\n\n").trim();
 }
 
