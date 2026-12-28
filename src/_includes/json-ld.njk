@@ -1,37 +1,60 @@
+{%- set personId = site.url + "/#person" -%}
+{%- set websiteId = site.url + "/#website" -%}
+{%- set person = {
+  "@type": "Person",
+  "@id": personId,
+  name: site.author,
+  url: site.url + "/",
+  jobTitle: site.role,
+  worksFor: {
+    "@type": "Organization",
+    name: site.company.name,
+    url: site.company.url
+  },
+  sameAs: site.sameAs
+} -%}
 {%- set website = {
   "@type": "WebSite",
-  "@id": site.url + "#website",
-  url: site.url,
+  "@id": websiteId,
+  url: site.url + "/",
   name: site.title,
   description: site.description,
-  inLanguage: "en"
-} -%}
-{%- set author = {
-  "@type": "Person",
-  name: site.author,
-  url: site.url + "/"
+  inLanguage: "en",
+  author: { "@id": personId }
 } -%}
 {%- if isNote -%}
   {%- set entity = {
     "@type": "BlogPosting",
     mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
     url: canonicalUrl,
-    isPartOf: { "@id": site.url + "#website" },
+    isPartOf: { "@id": websiteId },
     headline: metaTitle,
     description: metaDescription,
     inLanguage: "en",
-    author: author,
-    datePublished: page.date | isoDate
+    author: { "@id": personId },
+    datePublished: page.date | isoDate,
+    dateModified: (updated or page.date) | isoDate
+  } -%}
+{%- elif updated -%}
+  {%- set entity = {
+    "@type": "WebPage",
+    url: canonicalUrl,
+    isPartOf: { "@id": websiteId },
+    name: metaTitle,
+    description: metaDescription,
+    inLanguage: "en",
+    author: { "@id": personId },
+    dateModified: updated | isoDate
   } -%}
 {%- else -%}
   {%- set entity = {
     "@type": "WebPage",
     url: canonicalUrl,
-    isPartOf: { "@id": site.url + "#website" },
+    isPartOf: { "@id": websiteId },
     name: metaTitle,
     description: metaDescription,
     inLanguage: "en",
-    author: author
+    author: { "@id": personId }
   } -%}
 {%- endif -%}
-<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [website, entity] } | dump | replace("</", "<\\/") | safe }}</script>
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [person, website, entity] } | dump | replace("</", "<\\/") | safe }}</script>

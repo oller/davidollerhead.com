@@ -12,4 +12,8 @@ export default {
   company,
   description: `${author} - ${role}`,
   url: "https://davidollerhead.com",
+  sameAs: [
+    "https://github.com/oller",
+    "https://www.linkedin.com/in/davidollerhead/",
+  ],
 };

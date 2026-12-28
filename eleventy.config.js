@@ -72,7 +72,7 @@ export default async function (eleventyConfig) {
       light: "catppuccin-latte",
       dark: "tokyo-night",
     },
-    langs: ["js", "ts", "jsx", "tsx", "html", "css", "json", "bash", "yaml", "diff", "md"],
+    langs: ["js", "ts", "jsx", "tsx", "html", "css", "json", "jinja", "bash", "yaml", "diff", "md"],
     fallbackLanguage: "text",
     defaultColor: "light-dark()",
     colorsRendering: "none",
@@ -137,7 +137,7 @@ export default async function (eleventyConfig) {
     return d.toISOString().slice(0, 10);
   });
 
-  // Extract clean Markdown from a source file for agent/LLM consumption
+  // Basic HTML entities decoded by the rawMarkdown filter below
   const htmlEntities = {
     "&gt;": ">",
     "&lt;": "<",
@@ -148,6 +148,14 @@ export default async function (eleventyConfig) {
     "&quot;": '"',
     "&#39;": "'",
   };
+  // Cleans Eleventy's item.rawInput Markdown for src/llms-full.njk (/llms-full.txt).
+  // Why: serving source Markdown directly avoids converting rendered HTML back to Markdown,
+  // but rawInput bypasses Nunjucks templating and InputPathToUrlTransformPlugin.
+  // What it does:
+  // 1. Replaces {% include "..." %} tags (e.g. interactive partials) with a plain-text
+  //    blockquote extracted from the partial's <noscript> fallback.
+  // 2. Rewrites relative .md links to full canonical URLs so they resolve from /llms-full.txt.
+  // 3. Collapses excess blank lines left behind by removed includes.
   eleventyConfig.addFilter("rawMarkdown", (rawInput = "") => {
     let md = rawInput;
     md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
