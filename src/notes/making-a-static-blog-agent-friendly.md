@@ -1,18 +1,17 @@
 ---
 title: Making a static blog agent-friendly
-date: 2026-12-26
+date: 2026-12-28
 description: How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.
-draft: true
 templateEngineOverride: md
 ---
 
-When you publish a blog post now, there's a good chance a decent chunk of your readers are never going to directly view it in a browser.
+When you publish a blog post now, there's a good chance a decent chunk of your readers are never going to directly view it in a browser, nor will they be human.
 
 Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration wall to fight through. While building out this site in [Eleventy](https://www.11ty.dev/), I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.
 
 So, what actually makes a static blog agent-friendly?
 
-## The basics still matter most
+## The basics still matter the most
 
 Before reaching for anything AI-specific, the ordinary web fundamentals do most of the work:
 
@@ -20,7 +19,7 @@ Before reaching for anything AI-specific, the ordinary web fundamentals do most 
 - **No-JS fallbacks for interactive bits.** Most agent fetchers don't execute JavaScript. My [mutation testing note](/notes/mutation-testing/) has a small interactive walkthrough, so the partial includes a `<noscript>` summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.
 - **Atom and JSON feeds.** Using `@11ty/eleventy-plugin-rss`, the site outputs both `/feed.xml` and a [JSON Feed](https://www.jsonfeed.org/) (`/feed.json`), wired up with `<link rel="alternate">` in `<head>`. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.
 
-## Letting agents browse without letting them train
+## Defining your crawler policy
 
 The main policy call to make is separating **browsing** from **training**. AI search and citation bots fetch your pages when a user asks a question and link back to you. I want those in. Training crawlers scrape your writing into base model weights, which I'd rather opt out of.
 
@@ -65,7 +64,7 @@ Sitemap: {{ site.url }}/sitemap.xml
 
 `eleventyExcludeFromCollections: true` keeps it out of site listings, and `{{ site.url }}` comes straight from `src/_data/site.js`.
 
-To be realistic about it, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it and scrapers that ignore standards won't. Still, stating clearly what you allow (both by intent and by crawler) is a much better starting point than leaving it ambiguous.
+It's worth emphasising, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it and scrapers that ignore standards will not. Still, stating clearly what you allow (both by intent and by crawler) is a much better starting point than leaving it ambiguous.
 
 ## Serving Markdown with `llms.txt`
 
@@ -119,12 +118,7 @@ Summary: {{ note.data.description }}
 {%- endfor %}
 ```
 
-The filter handles two small quirks that pop up as soon as you expose source Markdown directly:
-
-1. **Template includes.** A Nunjucks `include` pointing at an interactive partial is meaningless in plain text. When `rawMarkdown` sees one, it reads the file under `src/_includes/`, grabs its `<noscript>` text, decodes basic HTML entities, and turns it into a Markdown blockquote (`> Interactive walkthrough summary: ...`).
-2. **Relative `.md` links.** Eleventy's `InputPathToUrlTransformPlugin` rewrites internal `.md` links in HTML builds, but `rawInput` skips that pass. The filter converts them to full canonical URLs.
-
-Drafts stay out of both files automatically because an Eleventy preprocessor returns `false` when `data.draft` is set in production builds.
+Because `rawInput` skips the template and link-rewriting passes, `rawMarkdown` does a small amount of cleanup: replacing any template includes or shortcodes with plain-text fallbacks, and rewriting relative links to full canonical URLs so they still work from a single root file.
 
 ## Structured metadata with JSON-LD
 
@@ -169,7 +163,7 @@ I used a plugin for this at first, then dropped it in favour of a small Nunjucks
 
 `sitemap.xml` isn't exciting, and it's still one of the most useful files on the site. Traditional crawlers and AI search bots both use it to pick up new URLs without relying on link discovery alone, and `<lastmod>` tells them what has genuinely changed.
 
-Again, no plugin needed. The whole `src/sitemap.njk` template is 19 lines:
+Again, no plugin needed. The whole `src/sitemap.njk` template is under 20 lines:
 
 ```jinja
 ---
@@ -195,11 +189,4 @@ eleventyExcludeFromCollections: true
 
 Checking `item.outputPath.endsWith(".html")` keeps feeds, `humans.txt`, and `llms.txt` out of the sitemap, while `src/404.md` opts out with `eleventyExcludeFromCollections: true`. Pages like `/now/` set an explicit `updated` date, and notes fall back to `item.date`.
 
-## Where you can take it further
-
-Auditing this site while writing it up turned up a few sensible next steps depending on how far you want to push things:
-
-- **Per-page `.md` endpoints.** The `llms.txt` spec also suggests publishing individual Markdown files (like `/notes/<slug>.md`) paired with `<link rel="alternate" type="text/markdown">`. On hosts that let you inspect request headers (such as Cloudflare), you can even serve Markdown via `Accept: text/markdown` content negotiation; on GitHub Pages, static `.md` siblings are the practical option.
-- **Keep crawler rules current.** It's worth explicitly naming user-triggered fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) alongside search bots, and keeping an eye on newer training crawlers (`Applebot-Extended`, `Bytespider`). If you care about formal EU text-and-data-mining opt-outs, `/.well-known/tdmrep.json` pairs neatly with `robots.txt` and `Content-Signal`.
-
-None of this is magic, and most of it turns out to be the same disciplined web engineering we were supposed to be doing anyway: clean HTML, proper fallbacks, one source of truth for metadata, and a clear policy on how crawlers should use what you write. Set those up once, keep the plugin count low, and let your static build take care of the rest.
+None of this is particularly ground-breaking, and most of it turns out to be the same disciplined web engineering we were supposed to be doing anyway: clean & semantic HTML, proper fallbacks, one source of truth for metadata, and a clear policy on how crawlers should consume your content. Set those up once, sprinkle in some of these newer agentically-inclined conventions, keep the plugin count low, and let your static build take care of the rest.
