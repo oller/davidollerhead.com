@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .mark { fill: #1f242d; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #c0caf5; }
+    }
+  </style>
+  <path class="mark" d="M2 9h6a7 7 0 0 1 0 14H2z" />
+  <circle class="mark" cx="23.5" cy="16" r="7" />
+</svg>
