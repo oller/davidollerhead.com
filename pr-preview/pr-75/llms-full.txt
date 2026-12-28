@@ -95,7 +95,7 @@ So, what actually makes a static blog agent-friendly?
 Before reaching for anything AI-specific, the ordinary web fundamentals do most of the work:
 
 - **Semantic, static HTML.** Landmarks like `<main>`, `<article>`, and `<header>`, along with proper dates via `<time datetime="2026-12-26">`, tell any parser what's what without forcing it to guess from CSS classes.
-- **No-JS fallbacks for interactive bits.** Most agent fetchers don't execute JavaScript. My [mutation testing note](/notes/mutation-testing/) has a small interactive walkthrough, so the partial includes a `<noscript>` summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.
+- **No-JS fallbacks for interactive bits.** Most agent fetchers don't execute JavaScript. My [mutation testing note](https://davidollerhead.com/notes/mutation-testing/) has a small interactive walkthrough, so the partial includes a `<noscript>` summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.
 - **Atom and JSON feeds.** Using `@11ty/eleventy-plugin-rss`, the site outputs both `/feed.xml` and a [JSON Feed](https://www.jsonfeed.org/) (`/feed.json`), wired up with `<link rel="alternate">` in `<head>`. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.
 
 ## Defining your crawler policy
