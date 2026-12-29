@@ -102,7 +102,7 @@ Before reaching for anything AI-specific, the ordinary web fundamentals do most 
 
 The main policy call to make is separating **browsing** from **training**. AI search and citation bots fetch your pages when a user asks a question and link back to you. I want those in. Training crawlers scrape your writing into base model weights, which I'd rather opt out of.
 
-Enter good ol' `robots.txt`, or our template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
+Enter good ol' `robots.txt`, or our template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents how to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
 
 ```jinja
 ---
