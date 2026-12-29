@@ -104,7 +104,7 @@ The main policy call to make is separating **browsing** from **training**. AI se
 
 Enter good ol' `robots.txt`, or our template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents how to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
 
-```jinja
+```twig
 ---
 permalink: /robots.txt
 eleventyExcludeFromCollections: true
@@ -158,7 +158,7 @@ Adoption across crawlers is still patchy, so I wouldn't rely on `llms.txt` inste
 
 `src/llms.njk` pulls from the same `site`, `projects`, and `collections.notes` data as the rest of the site, so new notes show up automatically:
 
-```jinja
+```twig
 ---
 permalink: /llms.txt
 eleventyExcludeFromCollections: true
@@ -181,7 +181,7 @@ eleventyExcludeFromCollections: true
 
 For `src/llms-full.njk`, rather than converting rendered HTML back into Markdown, I read Eleventy's `item.rawInput` (the original Markdown source before templating) and pass it through a small `rawMarkdown` filter in `eleventy.config.js`:
 
-```jinja
+```twig
 {%- for note in collections.notes %}
 
 ---
@@ -209,7 +209,7 @@ Semantic HTML tells a reader how a page is structured; [Schema.org](https://sche
 
 I used a plugin for this at first, then dropped it in favour of a small Nunjucks partial (`src/_includes/json-ld.njk`). For a personal site, a template you can read in ten seconds beats maintaining another dependency:
 
-```jinja
+```twig
 {%- set person = {
   "@type": "Person",
   "@id": personId,
@@ -244,7 +244,7 @@ Deriving shared fields (title, description, canonical URL, and whether a page is
 
 Again, no plugin needed. The whole `src/sitemap.njk` template is under 20 lines:
 
-```jinja
+```twig
 ---
 permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
