@@ -23,7 +23,7 @@ Before reaching for anything AI-specific, the ordinary web fundamentals do most 
 
 The main policy call to make is separating **browsing** from **training**. AI search and citation bots fetch your pages when a user asks a question and link back to you. I want those in. Training crawlers scrape your writing into base model weights, which I'd rather opt out of.
 
-In `src/robots.njk`, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
+Enter good ol' `robots.txt`, or our template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
 
 ```jinja
 ---
@@ -157,7 +157,7 @@ I used a plugin for this at first, then dropped it in favour of a small Nunjucks
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [person, website, entity] } | dump | replace("</", "<\\/") | safe }}</script>
 ```
 
-`note.njk` sets `isNote: true`, which flips both Open Graph (`og:type: article`) and JSON-LD (`BlogPosting`) together. The shared fields (`metaTitle`, `metaDescription`, `canonicalUrl`) come from `src/_data/eleventyComputed.js` so `<title>`, Open Graph, canonical links, and JSON-LD stay in sync. Piping through `| replace("</", "<\\/")` stops a stray `</script>` inside a title or description from breaking out of the tag, and `base.njk` skips the whole block on `/404.html`.
+Deriving shared fields (title, description, canonical URL, and whether a page is a post) through Eleventy's computed data gives us a single source of the truth for `<title>`, Open Graph, canonical links, and JSON-LD without duplicating logic across templates. Two small guardrails are also worth keeping in the template: escaping `</` as `<\/` so a stray `</script>` inside a title or description can't break out of the tag, and omitting the block on error pages like a 404.
 
 ## Sitemaps still pull their weight
 
@@ -187,6 +187,6 @@ eleventyExcludeFromCollections: true
 </urlset>
 ```
 
-Checking `item.outputPath.endsWith(".html")` keeps feeds, `humans.txt`, and `llms.txt` out of the sitemap, while `src/404.md` opts out with `eleventyExcludeFromCollections: true`. Pages like `/now/` set an explicit `updated` date, and notes fall back to `item.date`.
+Checking `item.outputPath.endsWith(".html")` filters out feeds, `humans.txt`, and `llms.txt` from the sitemap, while `src/404.md` opts out with `eleventyExcludeFromCollections: true`. Pages like `/now/` set an explicit `updated` date, and notes fall back to `item.date`.
 
 None of this is particularly ground-breaking, and most of it turns out to be the same disciplined web engineering we were supposed to be doing anyway: clean & semantic HTML, proper fallbacks, one source of truth for metadata, and a clear policy on how crawlers should consume your content. Set those up once, sprinkle in some of these newer agentically-inclined conventions, keep the plugin count low, and let your static build take care of the rest.
