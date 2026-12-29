@@ -1,13 +1,13 @@
 ---
-title: Making a static blog agent-friendly
+title: Making this 11ty static blog agent-friendly
 date: 2026-12-28
 description: How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.
 templateEngineOverride: md
 ---
 
-When you publish a blog post now, there's a good chance a decent chunk of your readers are never going to directly view it in a browser, nor will they be human.
+When you publish a blog post now, there's a good chance a decent chunk of your readers will not view it in a browser, nor will they be human.
 
-Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration wall to fight through. While building out this site in [Eleventy](https://www.11ty.dev/), I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.
+Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration. While building out this site in [Eleventy](https://www.11ty.dev/), I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.
 
 So, what actually makes a static blog agent-friendly?
 
@@ -17,7 +17,7 @@ Before reaching for anything AI-specific, the ordinary web fundamentals do most 
 
 - **Semantic, static HTML.** Landmarks like `<main>`, `<article>`, and `<header>`, along with proper dates via `<time datetime="2026-12-26">`, tell any parser what's what without forcing it to guess from CSS classes.
 - **No-JS fallbacks for interactive bits.** Most agent fetchers don't execute JavaScript. My [mutation testing note](/notes/mutation-testing/) has a small interactive walkthrough, so the partial includes a `<noscript>` summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.
-- **Atom and JSON feeds.** Using `@11ty/eleventy-plugin-rss`, the site outputs both `/feed.xml` and a [JSON Feed](https://www.jsonfeed.org/) (`/feed.json`), wired up with `<link rel="alternate">` in `<head>`. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.
+- **Atom and JSON feeds.** Using [`@11ty/eleventy-plugin-rss`](https://www.11ty.dev/docs/plugins/rss/), the site outputs both `/feed.xml` and a [JSON Feed](https://www.jsonfeed.org/) (`/feed.json`), wired up with `<link rel="alternate">` in `<head>`. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.
 
 ## Defining your crawler policy
 
@@ -62,9 +62,9 @@ Disallow: /
 Sitemap: {{ site.url }}/sitemap.xml
 ```
 
-`eleventyExcludeFromCollections: true` keeps it out of site listings, and `{{ site.url }}` comes straight from `src/_data/site.js`.
+`eleventyExcludeFromCollections: true` keeps it out of site listings, and `{{ site.url }}` is a `const` which comes straight from `src/_data/site.js`.
 
-It's worth emphasising, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it and scrapers that ignore standards will not. Still, stating clearly what you allow (both by intent and by crawler) is a much better starting point than leaving it ambiguous.
+It's worth emphasising, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it, unfortunately not all providers are reputable. Still, stating clearly what you allow is a much better starting point than leaving it ambiguous.
 
 ## Serving Markdown with `llms.txt`
 
