@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Making a static blog agent-friendly - David Ollerhead</title>
+  <title>Making this 11ty static blog agent-friendly - David Ollerhead</title>
   <meta name="color-scheme" content="light dark">
   <script>
     // Apply saved theme override before first paint to avoid a flash
@@ -601,7 +601,7 @@ pre.shiki {
   <link rel="author" href="/humans.txt">
   <link rel="canonical" href="https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/">
   <meta property="og:site_name" content="David Ollerhead">
-<meta property="og:title" content="Making a static blog agent-friendly">
+<meta property="og:title" content="Making this 11ty static blog agent-friendly">
 <meta property="og:description" content="How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/">
@@ -610,7 +610,7 @@ pre.shiki {
 <meta property="article:author" content="https://davidollerhead.com/">
 <meta name="twitter:card" content="summary">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidollerhead.com/#person","name":"David Ollerhead","url":"https://davidollerhead.com/","jobTitle":"Front End Technical Lead and Engineering Manager","worksFor":{"@type":"Organization","name":"JPMorgan Chase","url":"https://jpmorganchase.com"},"sameAs":["https://github.com/oller","https://www.linkedin.com/in/davidollerhead/"]},{"@type":"WebSite","@id":"https://davidollerhead.com/#website","url":"https://davidollerhead.com/","name":"David Ollerhead","description":"David Ollerhead - Front End Technical Lead and Engineering Manager","inLanguage":"en","author":{"@id":"https://davidollerhead.com/#person"}},{"@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/"},"url":"https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/","isPartOf":{"@id":"https://davidollerhead.com/#website"},"headline":"Making a static blog agent-friendly","description":"How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.","inLanguage":"en","author":{"@id":"https://davidollerhead.com/#person"},"datePublished":"2026-12-28","dateModified":"2026-12-28"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://davidollerhead.com/#person","name":"David Ollerhead","url":"https://davidollerhead.com/","jobTitle":"Front End Technical Lead and Engineering Manager","worksFor":{"@type":"Organization","name":"JPMorgan Chase","url":"https://jpmorganchase.com"},"sameAs":["https://github.com/oller","https://www.linkedin.com/in/davidollerhead/"]},{"@type":"WebSite","@id":"https://davidollerhead.com/#website","url":"https://davidollerhead.com/","name":"David Ollerhead","description":"David Ollerhead - Front End Technical Lead and Engineering Manager","inLanguage":"en","author":{"@id":"https://davidollerhead.com/#person"}},{"@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/"},"url":"https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/","isPartOf":{"@id":"https://davidollerhead.com/#website"},"headline":"Making this 11ty static blog agent-friendly","description":"How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.","inLanguage":"en","author":{"@id":"https://davidollerhead.com/#person"},"datePublished":"2026-12-28","dateModified":"2026-12-28"}]}</script>
   <link rel="alternate" type="application/atom+xml" title="David Ollerhead - Notes" href="https://davidollerhead.com/feed.xml">
   <link rel="alternate" type="application/feed+json" title="David Ollerhead - Notes" href="https://davidollerhead.com/feed.json">
 </head>
@@ -654,17 +654,17 @@ pre.shiki {
       <a href="/notes/" class="back-link">&larr; Notes</a>
       <span><time datetime="2026-12-28">28 Dec 2026</time> &middot; 8 min read</span>
     </p>
-    <h1 class="note-heading" style="--vt-note: note-title-making-a-static-blog-agent-friendly" id="making-a-static-blog-agent-friendly">Making a static blog agent-friendly</h1>
+    <h1 class="note-heading" style="--vt-note: note-title-making-a-static-blog-agent-friendly" id="making-this-11ty-static-blog-agent-friendly">Making this 11ty static blog agent-friendly</h1>
   </header>
-  <p>When you publish a blog post now, there's a good chance a decent chunk of your readers are never going to directly view it in a browser, nor will they be human.</p>
-<p>Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration wall to fight through. While building out this site in <a href="https://www.11ty.dev/" target="_blank" rel="noopener noreferrer">Eleventy</a>, I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.</p>
+  <p>When you publish a blog post now, there's a good chance a decent chunk of your readers will not view it in a browser, nor will they be human.</p>
+<p>Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration. While building out this site in <a href="https://www.11ty.dev/" target="_blank" rel="noopener noreferrer">Eleventy</a>, I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.</p>
 <p>So, what actually makes a static blog agent-friendly?</p>
 <h2 id="the-basics-still-matter-the-most">The basics still matter the most</h2>
 <p>Before reaching for anything AI-specific, the ordinary web fundamentals do most of the work:</p>
 <ul>
 <li><strong>Semantic, static HTML.</strong> Landmarks like <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;header&gt;</code>, along with proper dates via <code>&lt;time datetime=&quot;2026-12-26&quot;&gt;</code>, tell any parser what's what without forcing it to guess from CSS classes.</li>
 <li><strong>No-JS fallbacks for interactive bits.</strong> Most agent fetchers don't execute JavaScript. My <a href="/notes/mutation-testing/">mutation testing note</a> has a small interactive walkthrough, so the partial includes a <code>&lt;noscript&gt;</code> summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.</li>
-<li><strong>Atom and JSON feeds.</strong> Using <code>@11ty/eleventy-plugin-rss</code>, the site outputs both <code>/feed.xml</code> and a <a href="https://www.jsonfeed.org/" target="_blank" rel="noopener noreferrer">JSON Feed</a> (<code>/feed.json</code>), wired up with <code>&lt;link rel=&quot;alternate&quot;&gt;</code> in <code>&lt;head&gt;</code>. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.</li>
+<li><strong>Atom and JSON feeds.</strong> Using <a href="https://www.11ty.dev/docs/plugins/rss/" target="_blank" rel="noopener noreferrer"><code>@11ty/eleventy-plugin-rss</code></a>, the site outputs both <code>/feed.xml</code> and a <a href="https://www.jsonfeed.org/" target="_blank" rel="noopener noreferrer">JSON Feed</a> (<code>/feed.json</code>), wired up with <code>&lt;link rel=&quot;alternate&quot;&gt;</code> in <code>&lt;head&gt;</code>. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.</li>
 </ul>
 <h2 id="defining-your-crawler-policy">Defining your crawler policy</h2>
 <p>The main policy call to make is separating <strong>browsing</strong> from <strong>training</strong>. AI search and citation bots fetch your pages when a user asks a question and link back to you. I want those in. Training crawlers scrape your writing into base model weights, which I'd rather opt out of.</p>
@@ -703,8 +703,8 @@ pre.shiki {
 <span class="line"><span style="color:light-dark(#4C4F69, #A9B1D6)">Disallow: /</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:light-dark(#4C4F69, #A9B1D6)">Sitemap: </span><span style="color:light-dark(#4C4F69, #C0CAF5)">{{ site</span><span style="color:light-dark(#7C7F93, #89DDFF)">.</span><span style="color:light-dark(#4C4F69, #C0CAF5)">url }}</span><span style="color:light-dark(#4C4F69, #A9B1D6)">/sitemap.xml</span></span></code></pre>
-<p><code>eleventyExcludeFromCollections: true</code> keeps it out of site listings, and <code>{{ site.url }}</code> comes straight from <code>src/_data/site.js</code>.</p>
-<p>It's worth emphasising, <code>robots.txt</code> is an honour system, not a guarantee. The reputable providers respect it and scrapers that ignore standards will not. Still, stating clearly what you allow (both by intent and by crawler) is a much better starting point than leaving it ambiguous.</p>
+<p><code>eleventyExcludeFromCollections: true</code> keeps it out of site listings, and <code>{{ site.url }}</code> is a <code>const</code> which comes straight from <code>src/_data/site.js</code>.</p>
+<p>It's worth emphasising, <code>robots.txt</code> is an honour system, not a guarantee. The reputable providers respect it, unfortunately not all providers are reputable. Still, stating clearly what you allow is a much better starting point than leaving it ambiguous.</p>
 <h2 id="serving-markdown-with-llms-txt">Serving Markdown with <code>llms.txt</code></h2>
 <p>If an agent fetches a normal HTML page, it has to wade through your nav, footer, inline CSS, theme toggle script, and SVGs before it gets to the words you actually wrote. The <a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer"><code>llms.txt</code></a> spec keeps it simple: put predictable, clean Markdown at the root of your site.</p>
 <p>This site ships both variants:</p>
