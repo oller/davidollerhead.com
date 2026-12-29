@@ -72,7 +72,7 @@ export default async function (eleventyConfig) {
       light: "catppuccin-latte",
       dark: "tokyo-night",
     },
-    langs: ["js", "ts", "jsx", "tsx", "html", "css", "json", "jinja", "bash", "yaml", "diff", "md"],
+    langs: ["js", "ts", "jsx", "tsx", "html", "css", "json", "twig", "bash", "yaml", "diff", "md"],
     fallbackLanguage: "text",
     defaultColor: "light-dark()",
     colorsRendering: "none",
