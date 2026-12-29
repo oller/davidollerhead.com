@@ -1,5 +1,5 @@
 ---
-title: Making a static blog agent-friendly
+title: Making this 11ty static blog agent-friendly
 date: 2026-12-28
 description: How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.
 templateEngineOverride: md
