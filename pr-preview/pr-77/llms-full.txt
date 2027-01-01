@@ -1,0 +1,440 @@
+# David Ollerhead
+
+> Front End Technical Lead and Engineering Manager at JPMorgan Chase. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
+
+- Website: https://davidollerhead.com/
+- GitHub: https://github.com/oller
+- LinkedIn: https://www.linkedin.com/in/davidollerhead/
+
+---
+
+## Now
+
+URL: https://davidollerhead.com/now/
+Last updated: 2026-11-23
+
+## Work
+
+- **Server-driven UI:** Multi-platform, design-agnostic architecture supporting full user flows, including data collection, validation, and resilient networking.
+- **Cross-platform component libraries:** Spanning Web, React Native, and native, with accessibility, performance, and agentic generation treated as first-class citizens.
+- **Vulnerability management:** Deterministic workflows to speed up dependency updates across large organisations.
+
+## Exploring
+
+I'm particularly interested in the cost-efficiency of AI usage. Frontier models at higher reasoning levels have a very measurable cost, they do not always represent value. I suspect many engineers overlook the efficiencies of good orchestration. Right now, I'm exploring ways to dynamically route and delegate tasks to the most cost-effective model using live benchmarks and real-time token pricing. Specifically in orgs or environments, where its not feasible to essentially delegate this to [OpenRouter](https://openrouter.ai/).
+
+Alongside that, I'm encouraging teams to bake [mutation testing](https://davidollerhead.com/notes/mutation-testing/) into the <abbr title="Software Development Lifecycle">SDLC</abbr> as a deterministic way to ensure AI-generated tests actually catch bugs, rather than agents baking in blind spots and inflating coverage.
+
+## Reading
+
+On a colleague's recommendation, I'm currently enjoying *[The Peregrine](https://www.goodreads.com/en/book/show/1071726.The_Peregrine)* by J.A. Baker.
+
+With twin toddlers and a cycle commute, convenience has pushed me down the audiobook route. Having David Attenborough narrate makes that an easy compromise.
+
+## Tinkering
+
+I'm still experimenting with [vimgym](https://vim-gym.netlify.app/) as I endeavour to make up for years of avoiding Vim.
+
+I've been using Grokbot to offload mundane tasks (home insurance quotes, energy renewals) and claw some time back. Having an always-on Grok virtual machine opens up some interesting automation opportunities.
+
+Finally, building out this site with [Eleventy](https://www.11ty.dev/), working to ensure a perfect Lighthouse score 💯. In addition to using this project as an opportunity for some agentic experimentation along with a a chance to hone my vim motions.
+
+---
+
+## Projects
+
+URL: https://davidollerhead.com/projects/
+
+### vimgym
+
+Practice and hone your Vim motions across interactive levels, how succinctly and elegantly can you transform the text? With crowd-sourced percentile rankings, and a live plain-English motion log powered by vimsplain.
+
+- Try vimgym: https://vim-gym.netlify.app/
+- GitHub: https://github.com/oller/vimgym
+
+### Packages
+
+#### vimsplain
+
+TypeScript and JavaScript package that parses and explains Vim keystroke sequences in plain English. Built for and powering vimgym's motion log.
+
+- npm: https://www.npmjs.com/package/vimsplain
+- GitHub: https://github.com/oller/vimgym/tree/main/packages/vimsplain
+
+#### slidev-theme-tokyo-night-storm
+
+A dark-only Slidev presentation theme inspired by Tokyo Night Storm.
+
+- npm: https://www.npmjs.com/package/slidev-theme-tokyo-night-storm
+- GitHub: https://github.com/oller/slidev-theme-tokyo-night-storm
+
+#### slidev-theme-nord
+
+A Nord-inspired Slidev presentation theme supporting both dark and light colour schemes.
+
+- npm: https://www.npmjs.com/package/slidev-theme-nord
+- GitHub: https://github.com/oller/slidev-theme-nord
+
+
+---
+
+## Making this 11ty static blog agent-friendly
+
+URL: https://davidollerhead.com/notes/making-a-static-blog-agent-friendly/
+Published: 2026-12-28
+Summary: How I optimised this Eleventy site so AI agents can discover, read, and cite it whilst opting out of training crawlers.
+
+When you publish a blog post now, there's a good chance a decent chunk of your readers will not view it in a browser, nor will they be human.
+
+Instead, an agent fetches the page on someone's behalf to research a topic, summarise a post, or pull a reference. Static blogs already have a head start here because they serve plain HTML with no client-side hydration. While building out this site in [Eleventy](https://www.11ty.dev/), I wanted to see what's actually worth adding on top of that without turning a small personal site into a pile of plugins.
+
+So, what actually makes a static blog agent-friendly?
+
+## The basics still matter the most
+
+Before reaching for anything AI-specific, classic web fundamentals do most of the work:
+
+- **Semantic, static HTML.** Landmarks like `<main>`, `<article>`, and `<header>`, along with proper dates via `<time datetime="2026-12-26">`, tell any parser what's what without forcing it to guess from CSS classes.
+- **No-JS fallbacks for interactive bits.** Most agent fetchers don't execute JavaScript. My [mutation testing note](/notes/mutation-testing/) has a small interactive walkthrough, so the partial includes a `<noscript>` summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.
+- **Atom and JSON feeds.** Using [`@11ty/eleventy-plugin-rss`](https://www.11ty.dev/docs/plugins/rss/), the site outputs both `/feed.xml` and a [JSON Feed](https://www.jsonfeed.org/) (`/feed.json`), wired up with `<link rel="alternate">` in `<head>`. Feeds are still one of the cleanest ways for automated consumers to spot new posts, and JSON Feed is trivial for a script or agent to parse.
+
+## Defining your crawler policy
+
+The main policy call to make is separating **browsing** from **training**. AI search and citation bots fetch your pages when a user asks a question and link back to you. I want those in. Training crawlers scrape your writing into base model weights, which I'd rather opt out of.
+
+Enter good ol' `robots.txt`, or in the case of our 11ty setup, the template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents how to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
+
+```twig
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+# Allow general search and AI search/citation bots; opt out of AI model training crawlers.
+# Content Signals: https://contentsignals.org/
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+# AI search & citation bots
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# AI training crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: {{ site.url }}/sitemap.xml
+```
+
+`eleventyExcludeFromCollections: true` keeps it out of site listings, and `{{ site.url }}` is a `const` which comes straight from `src/_data/site.js`.
+
+It's worth emphasising, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it, unfortunately not all providers are reputable. If you're publishing content publicly on the internet, it's probably safe to assume someone is training on it. Still, stating clearly what you allow is a much better starting point than leaving it ambiguous.
+
+## Serving Markdown with `llms.txt`
+
+If an agent fetches a normal HTML page, it has to wade through your nav, footer, inline CSS, theme toggle script, and SVGs before it gets to the words you actually wrote. The [`llms.txt`](https://llmstxt.org/) spec keeps it simple - place markdown at the root of your site.
+
+This site ships both variants:
+
+- **`/llms.txt`** is a small directory (around 2.5 KB) with a short bio, links to key pages and projects, and every published note with its title, URL, and summary. An agent can scan it quickly and decide what's worth opening.
+- **`/llms-full.txt`** bundles the full Markdown of `/now`, `/projects`, and every published note into one file (roughly 23 KB right now, so it drops into a single context window easily).
+
+Adoption across crawlers is still patchy, so I wouldn't rely on `llms.txt` instead of good HTML or a sitemap. The nice part on a static site is that generating it costs basically nothing at build time, and it's already handy for coding agents, research workflows, and anyone pasting a URL into a prompt.
+
+`src/llms.njk` pulls from the same `site`, `projects`, and `collections.notes` data as the rest of the site, so new notes show up automatically:
+
+```twig
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> {{ site.role }} at {{ site.company.name }}. Personal site with a /now page, /projects, and technical notes on front-end engineering, architecture, and agentic workflows.
+
+## Notes
+{% for note in collections.notes %}
+- [{{ note.data.title }}]({{ site.url }}{{ note.url }}): {{ note.data.description }}
+{%- endfor %}
+
+## Optional
+
+- [Full site content (llms-full.txt)]({{ site.url }}/llms-full.txt): Complete Markdown text of /now, /projects, and all published notes in a single file.
+- [Atom feed]({{ site.url }}/feed.xml): Syndication feed of published notes.
+- [JSON feed]({{ site.url }}/feed.json): JSON syndication feed of published notes.
+```
+
+For `src/llms-full.njk`, rather than converting rendered HTML back into Markdown, I read Eleventy's `item.rawInput` (the original Markdown source before templating) and pass it through a small `rawMarkdown` filter in `eleventy.config.js`:
+
+```twig
+{%- for note in collections.notes %}
+
+---
+
+## {{ note.data.title }}
+
+URL: {{ site.url }}{{ note.url }}
+Published: {{ note.date | isoDate }}
+{% if note.data.description -%}
+Summary: {{ note.data.description }}
+{% endif %}
+{{ note.rawInput | rawMarkdown | safe }}
+{%- endfor %}
+```
+
+Because `rawInput` skips the template and link-rewriting passes, `rawMarkdown` does a small amount of cleanup: replacing any template includes or shortcodes with plain-text fallbacks, and rewriting relative links to full canonical URLs so they still work from a single root file.
+
+## Structured metadata with JSON-LD
+
+[JSON-LD](https://json-ld.org/) (JavaScript Object Notation for Linked Data) is a standard way to embed machine-readable metadata inside an HTML page using a `<script type="application/ld+json">` tag in `<head>`. Human visitors never see it, while search engines and AI retrieval pipelines can parse it straight out of the document without guessing from your layout or scraping prose.
+
+Semantic HTML tells a reader how a page is structured; JSON-LD paired with the [Schema.org](https://schema.org/) vocabulary (`@context`) gives automated consumers typed facts about what the page actually represents, who wrote it, and when it was published or updated. The "Linked Data" part lets you describe related entities together in a `@graph` array and connect them via stable `@id` references rather than repeating the same details everywhere.
+
+On this site, every page emits a small `@graph` with three nodes:
+
+- A `Person` node with a stable `@id` (`#person`), pulling in `jobTitle`, `worksFor`, and `sameAs` links to GitHub and LinkedIn (the JSON-LD counterpart to `rel="me"` in the footer).
+- A `WebSite` node with its own `@id` (`#website`), pointing back to `#person`.
+- A `BlogPosting` node for notes (with `headline`, `datePublished`, and `dateModified`), or a `WebPage` node for everything else (emitting `dateModified` whenever `updated` is set, so freshness stays lined up with `sitemap.xml`).
+
+I used a plugin for this at first, then dropped it in favour of a small Nunjucks partial (`src/_includes/json-ld.njk`). For a personal site, a template you can read in ten seconds beats maintaining another dependency:
+
+```twig
+{%- set person = {
+  "@type": "Person",
+  "@id": personId,
+  name: site.author,
+  url: site.url + "/",
+  jobTitle: site.role,
+  worksFor: { "@type": "Organization", name: site.company.name, url: site.company.url },
+  sameAs: site.sameAs
+} -%}
+{%- if isNote -%}
+  {%- set entity = {
+    "@type": "BlogPosting",
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    url: canonicalUrl,
+    isPartOf: { "@id": websiteId },
+    headline: metaTitle,
+    description: metaDescription,
+    inLanguage: "en",
+    author: { "@id": personId },
+    datePublished: page.date | isoDate,
+    dateModified: (updated or page.date) | isoDate
+  } -%}
+{%- endif -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [person, website, entity] } | dump | replace("</", "<\\/") | safe }}</script>
+```
+
+Deriving shared fields (title, description, canonical URL, and whether a page is a post) through Eleventy's computed data gives us a single source of the truth for `<title>`, Open Graph, canonical links, and JSON-LD without duplicating logic across templates. Two small guardrails are also worth keeping in the template: escaping `</` as `<\/` so a stray `</script>` inside a title or description can't break out of the tag, and omitting the block on error pages like a 404.
+
+## Sitemaps still pull their weight
+
+`sitemap.xml` isn't exciting, and it's still one of the most useful files on the site. Traditional crawlers and AI search bots both use it to pick up new URLs without relying on link discovery alone, and `<lastmod>` tells them what has genuinely changed.
+
+Again, no plugin needed. The whole `src/sitemap.njk` template is under 20 lines:
+
+```twig
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- if item.url and item.outputPath and item.outputPath.endsWith(".html") %}
+  <url>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    {%- if item.data.updated %}
+    <lastmod>{{ item.data.updated | isoDate }}</lastmod>
+    {%- elif item.data.isNote and item.date %}
+    <lastmod>{{ item.date | isoDate }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>
+```
+
+Checking `item.outputPath.endsWith(".html")` filters out feeds, `humans.txt`, and `llms.txt` from the sitemap, while `src/404.md` opts out with `eleventyExcludeFromCollections: true`. Pages like `/now/` set an explicit `updated` date, and notes fall back to `item.date`.
+
+None of this is particularly ground-breaking, and most of it turns out to be the same disciplined web engineering we were supposed to be doing anyway: clean & semantic HTML, proper fallbacks, one source of truth for metadata, and a clear policy on how crawlers should consume your content. Set those up once, sprinkle in some of these newer agentically-inclined conventions, keep the plugin count low, and let your static build take care of the rest.
+
+---
+
+## Developer autonomy vs another markdown file
+
+URL: https://davidollerhead.com/notes/developer-autonomy-vs-skills/
+Published: 2026-12-10
+Summary: How to tread the line between developer autonomy and shared agent skills in a world where agents can write code for you.
+
+Agentic coding has given us a lot, but it has also taken a lot away.
+
+The bottleneck of only being able to work at the speed you can type, the time that afforded you to think more deeply about what you were working on, the satisfaction of solving a problem with your own hands, the pride in your craft, the skills you developed along the way. Not to mention the autonomy to make decisions about how to solve problems.
+
+Software engineering can be an incredibly intellectually satisfying profession, and to the right curious minds it can make such a fulfilling and wonderful career. There's a reason some developers work a full-time job then go home and work on their side projects, or maintain open source projects. It's a passion. I often try and think about equivalent professions. Do accountants go home and do more accounting for fun?
+
+__This is not going to be another blog post about [Deep Blue](https://simonwillison.net/2026/Feb/15/deep-blue/), mourning the loss of the craft to agents that we collectively trained with our own hands. It could be though...__
+
+I recently came across a great line, something along the lines of:
+
+> Writing software used to create two things: the actual software and a smarter engineer.
+
+The act of improving the code, was improving us <img src="https://emojis.slackmojis.com/emojis/images/1643514043/26/mindblown.gif?1643514043" alt="mind blown" width="21" height="21">.
+
+Which draws me to the topic of this post. When managing a team of <abbr title="Individual Contributor">IC</abbr> engineers, I often think about and empathise with how quickly their day-to-day has changed.
+
+The game has shifted from writing elegant code to orchestration, context management, skills, prompt engineering, and working at a higher level of abstraction. Additionally, the velocity of work now can leave the gatekeepers who care about quality inundated with reviewing PRs.
+
+As an engineering manager, this puts you in a tricky spot. You can see how much autonomy ICs have lost in a very short space of time, and you want to protect whatever room is left for them to experiment, express themselves, and scratch that engineering itch. These days, that itch gets scratched in the agentic engineering layer: tinkering with custom workflows, testing out new tooling, and figuring out how to get the best out of their agents. Giving people the space to play there matters, because it is where a lot of the sense of craft and ownership has moved.
+
+At the same time, you still have a team and a shared codebase to look after. Inevitably, you land on patterns, guardrails, and skills that everyone agrees are genuinely beneficial. Once something reaches that point, it shouldn't just live in one engineer's local setup. It ought to be checked into version control, either co-located with the code or in a sibling repo, so everyone gets the benefit and the codebase stays coherent.
+
+The challenge is knowing where to draw that line. Every time you standardise a workflow or commit another markdown file to steer the agents, you trade a little bit of individual autonomy for team consistency. Standardise too aggressively and you risk suffocating the exact curiosity and experimentation that makes good engineers care in the first place. Leave it completely open and gaps can widen in the team, quality drifts, those same quality-minded reviewers end up wading through sloppy PRs, and hard-won lessons stay `.gitignore`'d on one engineer's machine.
+
+The best balance I've found so far is to be picky about what earns a place in the repo. Co-locate the things that protect the codebase and have genuine buy-in from the team, and leave the rest alone. Some of my teams have introduced biweekly knowledge-sharing sessions where people simply discuss their latest AI experiments, workflows, and ways of working. These have been really fruitful: they give engineers an outlet to share what they've been tinkering with, let good ideas spread naturally, and make it easy to pull patterns into the shared toolkit once the team agrees they're worth keeping, rather than imposing them from the top down.
+
+After all, if agents are writing the software now, we in positions of leadership still have a duty to ensure an output of this process remains smarter engineers.
+
+---
+
+## The cross-platform component library tax
+
+URL: https://davidollerhead.com/notes/cross-platform-component-libraries/
+Published: 2026-12-05
+Summary: Every cross-platform component library moves the tax somewhere. The real choice is which layer to share.
+
+I have this theory that if you lock a group of front-end engineers in a room for long enough, they will inevitably come up with *another* component library.
+
+On the web, at least, they are largely a solved problem. There are countless implementations to choose from, ranging from visually opinionated ([Material UI](https://mui.com/material-ui/), [Chakra UI](https://chakra-ui.com/)) to unstyled primitives ([Radix](https://www.radix-ui.com/)) and copy-in-and-own code ([shadcn/ui](https://ui.shadcn.com/)). Pick your requirements, pick your poison: an engineer is never short of starting points.
+
+Cross-platform is where the problem goes from trivial plug and play, to a smorgasbord of trade-offs.
+
+Component libraries are an enabling layer, not the product itself. In practice, they are a tax you pay on development so product teams can ship first-class experiences quickly. And as with any tax, you are incentivised to keep it as low as possible.
+
+For this post, let's assume we want to ship a component library across the web, iOS, and Android, and that, like most large orgs, we already have established web and native apps (and teams) to serve.
+
+## Three approaches
+
+Let's ignore the tooling for a moment. Almost every cross-platform setup falls into one of three models:
+
+### 1. Shared tokens and specs, separate native implementations
+
+You share the design language, not the UI code. A single source of truth for design tokens (via [Style Dictionary](https://styledictionary.com/) or [Tokens Studio](https://tokens.studio/)) compiles into CSS variables, Swift constants, and [Jetpack Compose](https://developer.android.com/develop/ui/compose) theme objects, alongside shared component specs and API conventions. Each platform team then builds and maintains its own idiomatic library (Web, [SwiftUI](https://developer.apple.com/swiftui/)/[UIKit](https://developer.apple.com/documentation/uikit), Jetpack Compose).
+
+This is how [Material Design 3](https://m3.material.io/), [Microsoft Fluent UI](https://developer.microsoft.com/fluentui), and most large-org design systems work. You get the best native UX, accessibility, and performance, at the highest tax: paying to implement every component three times and telling real behavioural drift apart from legitimate platform differences.
+
+### 2. Web-first (WebViews and hybrid shells)
+
+You build the component library once using web technologies (HTML, CSS, JS, or Web Components) and ship it on iOS and Android inside WebViews, often styled to mimic platform conventions ([Ionic](https://ionicframework.com/), [Framework7](https://framework7.io/)) or wrapped in native navigation shells ([Capacitor](https://capacitorjs.com/), [Hotwire Native](https://native.hotwired.dev/)).
+
+This gives you the lowest upfront tax, a single codebase, and web-speed updates. You pay for it in native feel: gestures, navigation, scrolling, startup overhead, and awkward bridges to native APIs.
+
+### 3. Unified cross-platform UI layer (shared renderer or compiler)
+
+You author components once in a single abstraction that either owns the rendering pipeline on a shared canvas ([Flutter](https://flutter.dev/), [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)) or maps onto each platform's own primitives ([React Native](https://reactnative.dev/) with [React Native for Web](https://necolas.github.io/react-native-web/) or [Tamagui](https://tamagui.dev/)).
+
+You get high code reuse and visual consistency without WebView compromises on mobile. The cost is a much heavier architectural bet: ecosystem lock-in and compromises on at least one platform. On the web in particular, canvas-rendered frameworks tend to bring heavy bundles, weak SEO, and awkward browser ergonomics.
+
+Unlike on the web, where a component library is just a dependency you drop into an app, unified UI layers tend to pull upward into owning your renderer, bundler, or entire app framework. That can work for a greenfield product, but it is a hard sell for a platform team serving existing web and native apps. Before you even hit technical limits, you hit an organisational one: ask a SwiftUI engineer to debug a cross-platform bundler or bridge and they will quietly route around the library and write their own anyway.
+
+## Revisiting React Native and the "source of truth" problem
+
+Whenever a web-heavy org stares down that 3x build cost, someone inevitably pitches React Native as the shortcut. React Native for Web (RNW) and Tamagui are an interesting corner of that third approach because they try to run one React codebase on both native mobile and the DOM.
+
+RNW treats React Native's core primitives (`<View>`, `<Text>`, `<Pressable>`) as a universal UI language and maps them to HTML and atomic CSS at runtime. Tamagui builds on this with an optimising compiler that statically flattens component trees into plain `<div>`s, CSS variables, real `:hover` states, and media queries on the web, while hoisting static styles on native. It also adds adaptive escapes like `<Adapt>` so a Popover can become a bottom sheet on touch devices.
+
+On paper, it is compelling. In practice, using React Native as your canonical UI language comes with a fundamental flaw: it makes the lowest common denominator your source of truth, and the web pays the price.
+
+- **Layout and styling are capped by [Yoga](https://yogalayout.dev/).** Yoga and React Native's style model implement a narrow slice of CSS: no cascade, no container queries, and no pseudo-elements unless you punch web-only escape hatches.
+- **Web semantics become opt-in.** On the web, `<button>`, `<a>`, `<form>`, keyboard navigation, and focus management are foundational. Starting from `<View>` and `<Text>` means bolting web semantics and accessibility back on rather than inheriting them.
+- **Real components diverge anyway.** Buttons, stacks, and typography unify cleanly. The moment you hit navigation, menus, modals, date pickers, or virtualised lists, platform conventions split, and you end up back in `.web.tsx` and `.native.tsx` files. And that split is usually the right call: users want shared brand and intent, not identical widgets that feel slightly wrong on every platform.
+- **The tax shifts to tooling.** Getting competitive web performance (SSR, hydration, bundle size) out of an RN-rooted system requires a complex compiler and dual bundler setup, which is its own ongoing maintenance cost. Meta-frameworks like [One](https://onestack.dev/) try to collapse that split with a single [Vite](https://vite.dev/) pipeline for web and React Native (plus direct SwiftUI and Jetpack Compose escape hatches), but that turns a component-library choice into an all-in app-framework bet.
+
+The reason these tools start from React Native rather than HTML and CSS is asymmetry: mapping a small, strict subset onto the full power of the web is tractable, whereas mapping arbitrary HTML and CSS onto native views means rebuilding a browser engine.
+
+Meta hit the same wall and built **[React Strict DOM](https://github.com/facebook/react-strict-dom)** (paired with [StyleX](https://stylexjs.com/)) to flip the authoring syntax back to a strict subset of web standards (`<html.div>`, standard CSS property names) that compiles to both the DOM and React Native. The subset ceiling remains, so the asymmetry is still there, but at least the web stops feeling like a foreign target. Outside of Meta, though, it is nowhere near a realistic enterprise bet yet: it is still pre-1.0 (`0.0.x`), and gaps like `<svg>`, virtualisation, and native accessibility mapping remain. Just as importantly, it still targets React Native on mobile, not SwiftUI or Jetpack Compose.
+
+## Where that leaves large teams today
+
+Once you genuinely need web alongside true native iOS and Android apps, there is still no credible "write once, ship everywhere" component library. Every shared-UI framework asks you to degrade at least one platform.
+
+As a result, most large companies stop trying to unify rendered UI code and instead decide *which layer* to share:
+
+- **Shared tokens and contracts (the default).** Accept the 3x UI build cost and automate everything around it: the [Design Tokens Community Group](https://www.designtokens.org/) (DTCG) format, [Figma Code Connect](https://developers.figma.com/docs/code-connect/), and shared prop APIs. This is also where agentic generation helps most: tokens, specs, and Code Connect mappings are exactly the structured context agents need to draft idiomatic SwiftUI, Compose, and web implementations, shifting much of that 3x from writing code to reviewing it.
+- **Hybrid by surface.** Keep flagship journeys 100% native, and serve web-built screens in WebViews for long-tail, low-frequency flows like settings, billing, or help centres. The tax is running two stacks, and the seams show wherever a native screen hands off to a WebView.
+- **Native components with Server-Driven UI (SDUI).** Keep leaf components native on each platform, and share screen layout and composition from the backend. You still build `Button` three times, but you remove the coordination tax of shipping screens across three platforms and app store review cycles. The tax moves to the schema: every layout must stay renderable by app versions already in users' hands, and your backend is now part of your UI.
+- **Shared headless logic, native rendering.** Move state machines, validation, and business rules into a shared core ([Kotlin Multiplatform](https://kotlinlang.org/multiplatform/) or Rust) while keeping views idiomatic. It sits a layer below UI primitives rather than inside a component library: you still write the UI three times, yet you stop behavioural drift, which is usually the hardest part to maintain. The tax is the boundary: bindings into each platform, and a weaker web story, since KMP and Rust reach the browser via JS or Wasm builds that few web teams want to own.
+
+Agents make writing a component three times cheaper, not free: three generated implementations will drift just as reliably as three hand-written ones unless conformance tests or visual diffs against shared fixtures hold them to the same spec. Stop hunting for the framework that erases the tax. Pick the layer worth sharing for your org (tokens, logic, layout schemas, or rendered UI), and be honest about who gets the dreaded brown letter.
+
+---
+
+## Mutation testing in the agentic age
+
+URL: https://davidollerhead.com/notes/mutation-testing/
+Published: 2026-11-27
+Summary: Why deterministic mutation testing belongs in the standard verification loop for agent-driven work.
+
+We barely write our code anymore. Increasingly, we barely write our tests either.
+
+When the same coding agent writes both the implementation and the test suite, it brings the same assumptions to both. Any blind spot in the logic gets mirrored in the assertions, and bugs can get locked in behind a [Potemkin](https://en.wikipedia.org/wiki/Potemkin_village) facade of green ticks ✅. Worse, we tend to skim-review generated tests far more lightly than production code, so weak assertions can slip straight through.
+
+Code coverage does not save us here. Line coverage only tells you that a line executed during a test run, not that an assertion would actually fail if that line changed. An agent can hit 100% coverage while verifying almost nothing.
+
+So, how do we test our tests?
+
+## What mutation testing actually does
+
+Mutation testing takes a programmatic, rule-based approach with zero AI inference involved.  This means its cheap, deterministic and what programming used to be...
+
+A mutation testing tool parses your source code, introduces a single small breaking change (a *mutant*), and runs your test suite against it in isolation:
+
+- **Tests fail:** the mutant is **killed**. Your suite noticed the broken behaviour.
+- **Tests pass:** the mutant **survives**. Something meaningful changed and nothing complained.
+
+The tool repeats this at scale across common bug patterns: flipping `>=` to `>`, swapping `&&` for `||`, forcing a condition to `true`, or deleting a statement altogether. Your mutation score is the percentage of mutants your tests kill.
+
+## See it in action
+
+Take a simple function that checks whether someone is 18 or older to vote. We already have a passing test with 100% line coverage. Step through what happens when mutation testing breaks the code in small ways while the test stays unchanged.
+
+> Interactive walkthrough summary: With only canVote(30) tested, line coverage is 100% but two of three mutants survive (age > 18 and true), leaving a 33% mutation score. Adding assertions for age 18 and age 17 kills all three mutants and lifts the mutation score to 100%.
+
+## Why it pairs so well with agents
+
+Ironically, agents often cause the widening gap between test coverage and real test quality, yet mutation testing turns closing it into a task they excel at.
+
+A surviving mutant report is not a vague prompt to "write better tests". It hands an agent:
+
+- **An exact target:** the file, the line, and the specific mutation that went unnoticed.
+- **A scoped task:** add or tighten an assertion so that this change breaks the suite.
+- **Deterministic feedback:** the original code passes, and the mutated code fails.
+
+There is no guesswork and no second LLM opining on whether a test suite "looks thorough". Either the mutant dies or it does not.
+
+## Part of the standard SDLC loop
+
+Running mutation testing across an entire codebase is slow, because executing a suite against hundreds or thousands of mutants adds up quickly. Modern tools make this practical, though: incremental runs cache previous results and only mutate changed code, making diff-scoped PR checks viable alongside broader scheduled runs.
+
+A few habits can keep it useful rather than noisy:
+
+- **Match the scope to the cadence.** Use incremental, diff-scoped runs on pull requests to catch weak tests as code lands, and save full codebase runs for nightly or weekly jobs.
+- **Treat scores as advisory.** Not every surviving mutant needs a test. Some are equivalent mutants that do not change observable behaviour, and others point to dead code worth deleting. Chasing 100% creates busywork; tracking trends and surfacing weak files creates signal.
+- **Close the loop cleanly.** Feed genuine survivors back into the workflow as small, targeted test fixes, and review them with the mutation diff right beside the test change.
+
+Mature tooling already exists across most stacks ([Stryker](https://stryker-mutator.io/) for JS/TS and C#, [PIT](https://pitest.org/) for Java, [mutmut](https://github.com/boxed/mutmut) for Python). As agent-written code becomes the default, linters, typecheckers, and unit tests are no longer enough on their own. Deterministic mutation testing belongs right beside them as a standard part of the verification loop.
