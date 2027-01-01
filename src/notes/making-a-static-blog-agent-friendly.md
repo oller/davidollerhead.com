@@ -163,9 +163,9 @@ I used a plugin for this at first, then dropped it in favour of a small Nunjucks
 
 Deriving shared fields (title, description, canonical URL, and whether a page is a post) through Eleventy's computed data gives us a single source of the truth for `<title>`, Open Graph, canonical links, and JSON-LD without duplicating logic across templates. Two small guardrails are also worth keeping in the template: escaping `</` as `<\/` so a stray `</script>` inside a title or description can't break out of the tag, and omitting the block on error pages like a 404.
 
-## Sitemaps still pull their weight
+## Sitemaps still play a role
 
-`sitemap.xml` isn't exciting, and it's still one of the most useful files on the site. Traditional crawlers and AI search bots both use it to pick up new URLs without relying on link discovery alone, and `<lastmod>` tells them what has genuinely changed.
+`sitemap.xml` isn't ground-breaking, yet it's still one of the most useful files you can publish as part of your site. Traditional crawlers and AI search bots both use it to pick up new URLs without relying on link discovery alone, and `<lastmod>` tells them what has genuinely changed.
 
 Again, no plugin needed. The whole `src/sitemap.njk` template is under 20 lines:
 
