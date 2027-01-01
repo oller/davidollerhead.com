@@ -13,7 +13,7 @@ So, what actually makes a static blog agent-friendly?
 
 ## The basics still matter the most
 
-Before reaching for anything AI-specific, the ordinary web fundamentals do most of the work:
+Before reaching for anything AI-specific, classic web fundamentals do most of the work:
 
 - **Semantic, static HTML.** Landmarks like `<main>`, `<article>`, and `<header>`, along with proper dates via `<time datetime="2026-12-26">`, tell any parser what's what without forcing it to guess from CSS classes.
 - **No-JS fallbacks for interactive bits.** Most agent fetchers don't execute JavaScript. My [mutation testing note](/notes/mutation-testing/) has a small interactive walkthrough, so the partial includes a `<noscript>` summary with the actual outcome. Whether someone reads it without JS, with a screen reader, or through an agent, they still get the full picture.
@@ -23,7 +23,7 @@ Before reaching for anything AI-specific, the ordinary web fundamentals do most 
 
 The main policy call to make is separating **browsing** from **training**. AI search and citation bots fetch your pages when a user asks a question and link back to you. I want those in. Training crawlers scrape your writing into base model weights, which I'd rather opt out of.
 
-Enter good ol' `robots.txt`, or our template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents how to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
+Enter good ol' `robots.txt`, or in the case of our 11ty setup, the template that creates this - `src/robots.njk`. In this file we can set some values which should inform bots/agents how to treat out content. In the example of this site, I handle this in two ways: a `Content-Signal` directive from [contentsignals.org](https://contentsignals.org/) that states usage intent (`search=yes, ai-input=yes, ai-train=no`), plus explicit `Allow` and `Disallow` rules for the main search and training crawlers.
 
 ```twig
 ---
@@ -64,11 +64,11 @@ Sitemap: {{ site.url }}/sitemap.xml
 
 `eleventyExcludeFromCollections: true` keeps it out of site listings, and `{{ site.url }}` is a `const` which comes straight from `src/_data/site.js`.
 
-It's worth emphasising, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it, unfortunately not all providers are reputable. Still, stating clearly what you allow is a much better starting point than leaving it ambiguous.
+It's worth emphasising, `robots.txt` is an honour system, not a guarantee. The reputable providers respect it, unfortunately not all providers are reputable. If you're publishing content publicly on the internet, it's probably safe to assume someone is training on it. Still, stating clearly what you allow is a much better starting point than leaving it ambiguous.
 
 ## Serving Markdown with `llms.txt`
 
-If an agent fetches a normal HTML page, it has to wade through your nav, footer, inline CSS, theme toggle script, and SVGs before it gets to the words you actually wrote. The [`llms.txt`](https://llmstxt.org/) spec keeps it simple: put predictable, clean Markdown at the root of your site.
+If an agent fetches a normal HTML page, it has to wade through your nav, footer, inline CSS, theme toggle script, and SVGs before it gets to the words you actually wrote. The [`llms.txt`](https://llmstxt.org/) spec keeps it simple - place markdown at the root of your site.
 
 This site ships both variants:
 
