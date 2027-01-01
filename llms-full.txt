@@ -201,7 +201,11 @@ Because `rawInput` skips the template and link-rewriting passes, `rawMarkdown` d
 
 ## Structured metadata with JSON-LD
 
-Semantic HTML tells a reader how a page is structured; [Schema.org](https://schema.org/) JSON-LD gives search engines and retrieval pipelines typed facts about what it actually is. Instead of leaving a parser to infer the author, headline, date, and parent site, you pass it a small `@graph`:
+[JSON-LD](https://json-ld.org/) (JavaScript Object Notation for Linked Data) is a standard way to embed machine-readable metadata inside an HTML page using a `<script type="application/ld+json">` tag in `<head>`. Human visitors never see it, while search engines and AI retrieval pipelines can parse it straight out of the document without guessing from your layout or scraping prose.
+
+Semantic HTML tells a reader how a page is structured; JSON-LD paired with the [Schema.org](https://schema.org/) vocabulary (`@context`) gives automated consumers typed facts about what the page actually represents, who wrote it, and when it was published or updated. The "Linked Data" part lets you describe related entities together in a `@graph` array and connect them via stable `@id` references rather than repeating the same details everywhere.
+
+On this site, every page emits a small `@graph` with three nodes:
 
 - A `Person` node with a stable `@id` (`#person`), pulling in `jobTitle`, `worksFor`, and `sameAs` links to GitHub and LinkedIn (the JSON-LD counterpart to `rel="me"` in the footer).
 - A `WebSite` node with its own `@id` (`#website`), pointing back to `#person`.
