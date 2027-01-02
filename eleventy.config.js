@@ -11,6 +11,83 @@ import markdownItLinkAttributes from "markdown-it-link-attributes";
 import site from "./src/_data/site.js";
 
 const READING_TIME_WPM = 230; // typical adult silent reading
+const SITE_ORIGIN = new URL(site.url).origin;
+
+// Basic HTML entities decoded by the rawMarkdown filter below
+const htmlEntities = {
+  "&gt;": ">",
+  "&lt;": "<",
+  "&amp;": "&",
+  "&rarr;": "→",
+  "&larr;": "←",
+  "&middot;": "·",
+  "&quot;": '"',
+  "&#39;": "'",
+};
+
+export function isExternalUrl(href, siteOrigin = SITE_ORIGIN) {
+  if (!/^https?:\/\//i.test(href)) return false;
+  try {
+    return new URL(href).origin !== siteOrigin;
+  } catch {
+    return false;
+  }
+}
+
+// Date formatting filters (UTC so dates don't shift by timezone)
+export function readableDate(dateObj) {
+  const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+  return d.toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function readingTime(html) {
+  const words = html
+    .replace(/<[^>]+>/g, " ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / READING_TIME_WPM))} min`;
+}
+
+export function isoDate(dateObj) {
+  const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+  return d.toISOString().slice(0, 10);
+}
+
+// Cleans Eleventy's item.rawInput Markdown for src/llms-full.njk (/llms-full.txt).
+// Why: serving source Markdown directly avoids converting rendered HTML back to Markdown,
+// but rawInput bypasses Nunjucks templating and InputPathToUrlTransformPlugin.
+// What it does:
+// 1. Replaces {% include "..." %} tags (e.g. interactive partials) with a plain-text
+//    blockquote extracted from the partial's <noscript> fallback.
+// 2. Rewrites relative .md and root-relative links to full canonical URLs so they resolve from /llms-full.txt.
+// 3. Collapses excess blank lines left behind by removed includes.
+export function rawMarkdown(
+  rawInput = "",
+  { includesDir = "src/_includes", siteUrl = site.url } = {},
+) {
+  let md = rawInput;
+  md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
+    const incPath = path.join(includesDir, rel);
+    if (!fs.existsSync(incPath)) return "";
+    const inc = fs.readFileSync(incPath, "utf8");
+    const noscript = inc.match(/<noscript>([\s\S]*?)<\/noscript>/i);
+    if (!noscript) return "";
+    const text = noscript[1]
+      .replace(/<[^>]+>/g, "")
+      .replace(/&(?:gt|lt|amp|rarr|larr|middot|quot|#39);/g, (m) => htmlEntities[m] ?? m)
+      .replace(/\s+/g, " ")
+      .trim();
+    return text ? `> Interactive walkthrough summary: ${text}` : "";
+  });
+  md = md.replace(/\]\((?!https?:\/\/|\/|#)([^)]+?)\.md\)/g, `](${siteUrl}/$1/)`);
+  md = md.replace(/\]\(\/(?!\/)([^)]*)\)/g, `](${siteUrl}/$1)`);
+  return md.replace(/\n{3,}/g, "\n\n").trim();
+}
 
 export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
@@ -77,18 +154,10 @@ export default async function (eleventyConfig) {
     defaultColor: "light-dark()",
     colorsRendering: "none",
   });
-  const siteOrigin = new URL(site.url).origin;
   eleventyConfig.amendLibrary("md", (mdLib) => {
     mdLib.use(shikiPlugin);
     mdLib.use(markdownItLinkAttributes, {
-      matcher(href) {
-        if (!/^https?:\/\//i.test(href)) return false;
-        try {
-          return new URL(href).origin !== siteOrigin;
-        } catch {
-          return false;
-        }
-      },
+      matcher: (href) => isExternalUrl(href),
       attrs: {
         target: "_blank",
         rel: "noopener noreferrer",
@@ -113,67 +182,10 @@ export default async function (eleventyConfig) {
     return collectionApi.getFilteredByGlob("src/notes/*.md").sort((a, b) => b.date - a.date);
   });
 
-  // Date formatting filters (UTC so dates don't shift by timezone)
-  eleventyConfig.addFilter("readableDate", (dateObj) => {
-    const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
-    return d.toLocaleDateString("en-GB", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    });
-  });
-
-  eleventyConfig.addFilter("readingTime", (html) => {
-    const words = html
-      .replace(/<[^>]+>/g, " ")
-      .split(/\s+/)
-      .filter(Boolean).length;
-    return `${Math.max(1, Math.ceil(words / READING_TIME_WPM))} min`;
-  });
-
-  eleventyConfig.addFilter("isoDate", (dateObj) => {
-    const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
-    return d.toISOString().slice(0, 10);
-  });
-
-  // Basic HTML entities decoded by the rawMarkdown filter below
-  const htmlEntities = {
-    "&gt;": ">",
-    "&lt;": "<",
-    "&amp;": "&",
-    "&rarr;": "→",
-    "&larr;": "←",
-    "&middot;": "·",
-    "&quot;": '"',
-    "&#39;": "'",
-  };
-  // Cleans Eleventy's item.rawInput Markdown for src/llms-full.njk (/llms-full.txt).
-  // Why: serving source Markdown directly avoids converting rendered HTML back to Markdown,
-  // but rawInput bypasses Nunjucks templating and InputPathToUrlTransformPlugin.
-  // What it does:
-  // 1. Replaces {% include "..." %} tags (e.g. interactive partials) with a plain-text
-  //    blockquote extracted from the partial's <noscript> fallback.
-  // 2. Rewrites relative .md links to full canonical URLs so they resolve from /llms-full.txt.
-  // 3. Collapses excess blank lines left behind by removed includes.
-  eleventyConfig.addFilter("rawMarkdown", (rawInput = "") => {
-    let md = rawInput;
-    md = md.replace(/\{%\s*include\s+["']([^"']+)["']\s*%\}/g, (_, rel) => {
-      const incPath = path.join("src/_includes", rel);
-      if (!fs.existsSync(incPath)) return "";
-      const inc = fs.readFileSync(incPath, "utf8");
-      const noscript = inc.match(/<noscript>([\s\S]*?)<\/noscript>/i);
-      if (!noscript) return "";
-      const text = noscript[1]
-        .replace(/<[^>]+>/g, "")
-        .replace(/&(?:gt|lt|amp|rarr|larr|middot|quot|#39);/g, (m) => htmlEntities[m] ?? m)
-        .replace(/\s+/g, " ")
-        .trim();
-      return text ? `> Interactive walkthrough summary: ${text}` : "";
-    });
-    md = md.replace(/\]\((?!https?:\/\/|\/|#)([^)]+?)\.md\)/g, `](${site.url}/$1/)`);
-    return md.replace(/\n{3,}/g, "\n\n").trim();
-  });
+  eleventyConfig.addFilter("readableDate", readableDate);
+  eleventyConfig.addFilter("readingTime", readingTime);
+  eleventyConfig.addFilter("isoDate", isoDate);
+  eleventyConfig.addFilter("rawMarkdown", (rawInput) => rawMarkdown(rawInput));
 
   return {
     dir: {

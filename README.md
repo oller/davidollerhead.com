@@ -18,6 +18,7 @@ Built with [Eleventy 3](https://www.11ty.dev/) (`src/` → `_site/`), featuring 
 npm install
 npm run dev    # live-reloading dev server at http://localhost:8080/ (includes drafts, unminified)
 npm run build  # production build into _site/ (minified, excludes drafts)
+npm test       # run unit tests with Node's built-in test runner
 ```
 
 ## Content
